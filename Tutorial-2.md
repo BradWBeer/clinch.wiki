@@ -86,3 +86,76 @@ After these buffers are created, we need to tie them together into something we 
 		           :values `((:vertices triangle-point-buffer)))))
 
 Notice the :stride, :qtype and :target arguments for the buffers. The stride is simply the number of values for each point. This is 3 for the 3D point positions and 1 for their indexes. Target is something OpenGL uses internally. Just use the default unless it is an index buffer then use :element-array-buffer. the :qtype is the OpenGL type of the buffer. It defaults to :float but we need :unsigned-int for the indexes. Finally, the data should be self explanatory. 
+
+At the end of the program we need to release our buffers. Clinch uses the clinch:unload function for this. To clean things up, I've moved the viewport and projection-matrix variables to the top of the file and here is what you should have:
+
+    (ql:quickload :cl-glfw)
+    (ql:quickload :clinch)
+
+    (defvar viewport)
+    (defvar projection-matrix)
+
+    (defvar triangle)
+    (defvar triangle-point-buffer)
+    (defvar triangle-indices-buffer)
+
+    (defun init ()
+      (setf viewport (make-instance 'clinch:viewport))
+      (glfw:set-window-size-callback #'window-size-callback)
+    
+      (setf triangle-point-buffer 
+    	(make-instance 'clinch:buffer 
+    		       :Stride 3
+    		       :data '(   0.0  100.0 -1.0
+    			       -100.0 -100.0 -1.0
+    			       100.0 -100.0 -1.0)))
+    
+      (setf triangle-indices-buffer 
+    	(make-instance 'clinch:buffer :qtype :unsigned-int
+    		       :target :element-array-buffer
+    		       :Stride 1
+    		       :data '(0 1 2)))
+    
+      (setf triangle 
+    	(make-instance 'clinch:entity
+    		       :indexes triangle-indices-buffer 
+    		       :values `((:vertices triangle-point-buffer)))))
+     
+    (defun main-loop ()
+      (gl:clear-color 0.0 0.0 1.0 0.0)
+      (gl:clear :color-buffer-bit :depth-buffer-bit)
+      (clinch:render triangle))
+    
+    (defun clean-up ()
+      (clinch:unload triangle-point-buffer)
+      (clinch:unload triangle-indices-buffer))
+
+    (defun window-size-callback (width height)
+      (clinch::quick-set viewport 0 0 width height)
+      (clinch::render viewport)
+  
+      (setf projection-matrix (clinch:make-orthogonal-transform width height .25 100))
+
+      (gl:matrix-mode :projection)
+      (gl:load-matrix projection-matrix)
+      (gl:matrix-mode :modelview)
+      (gl:load-identity))
+
+    (defun start ()
+      (declare (optimize (speed 3)))
+      (glfw:do-window (:title "Tutorial 2"
+                       :redbits 8
+                       :greenbits 8
+                       :bluebits 8
+                       :alphabits 8
+                       :depthbits 16
+                       :opengl-version-major 3
+                       :opengl-version-minor 1)
+        ((init))
+
+        (main-loop))
+
+      ;; End Program
+      (clean-up))
+
+    
