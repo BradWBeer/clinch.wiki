@@ -42,11 +42,11 @@ Finally, we can add the start function. This will create the window and call the
       (glfw:do-window (:title "Tutorial 1"
                        :redbits 8
                        :greenbits 8
-		       :bluebits 8
-		       :alphabits 8
-		       :depthbits 16
-		       :opengl-version-major 3
-		       :opengl-version-minor 1)
+                       :bluebits 8
+                       :alphabits 8
+                       :depthbits 16
+                       :opengl-version-major 3
+                       :opengl-version-minor 1)
         ((init))
 
         (main-loop))
