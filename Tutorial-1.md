@@ -5,4 +5,12 @@ The CLinch graphics engine is meant to be a simpler alternative for 2 and 3 dime
 For these tutorials, you will need a implementation of Common Lisp. I recommend SBCL, as that is what I use. [You can find it here.](http://www.sbcl.org/platform-table.html) I will also be using QuickLisp, a wonderful package management tool. [Follow these instructions](http://www.quicklisp.org/beta/#installation), if you don't already have it. Next you will need CL-OpenGL and CL-GLFW. To install these, start up an Emacs/Slime session and use quicklisp:quickload to install them as follows:
 
 `(quicklisp:quickload :cl-opengl)`
+
 `(quicklisp:quickload :cl-glfw)`
+
+Finally, go to your "~/quicklisp/local-projects/" directory (this will be different in windows) and type:
+
+`git clone http://github.com/BradWBeer/CLinch.git`
+
+This should create a directory named "CLinch". If you don't have git, you can find it [here](http://git-scm.com/). 
+
