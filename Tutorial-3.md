@@ -95,6 +95,6 @@ The next change is the addition of the triangle-color-buffer. There is nothing n
 
 Notice we create the list by using quasi-quotes. Also notice the commas before the buffer names but not before "alpha". The difference here is we are using the _values_ for the first two and the _variable name_ for the last. This is a little tricky, but if we didn't do this, then we would need to change the value inside the clinch:entity instead of simply changing the variable. 
 
-After that, we are almost done with our changes. (main-loop) needs to update alpha, so we add `(setf alpha (mod (+ alpha 1/60) 1.1))`. One of the corners are blue so we change the clear color to black. Finally we need to clean up so we add ` (clinch:unload shader)` to (clean-up). Now evaluate and run `(start)` from the REPL. Now we see a pretty red, green and blue triangle which pulses from fully transparent to completely opaque. Try changing the background color to show that it actually _is_ transparent. 
+After that, we are almost done with our changes. (main-loop) needs to update alpha, so we add `(setf alpha (mod (+ alpha 1/60) 1.1))`. One of the corners are blue so we change the clear color to black. Finally we need to clean up so we add ` (clinch:unload shader)` to (clean-up). Evaluate and run `(start)` from the REPL and now we see a pretty red, green and blue triangle which pulses from fully transparent to completely opaque. Try changing the background color to show that it actually _is_ transparent. 
 
-[In our next tutorial](Tutorial 4), we'll learn to use the clinch:texture object to add textures to our scene.
+[In our next tutorial](Tutorial 4), we'll create 3D objects and animate them.
