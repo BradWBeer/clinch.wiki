@@ -16,7 +16,7 @@ First, copy the file from the previous tutorial. Here it is so you don't need to
 
     (defun start ()
       (declare (optimize (speed 3)))
-      (glfw:do-window (:title "Tutorial 1"
+      (glfw:do-window (:title "Tutorial 2"
                        :redbits 8
                        :greenbits 8
                        :bluebits 8
@@ -38,31 +38,21 @@ First, we need to handle window resize events. If we don't then our picture will
    (defun window-size-callback (width height)
     )
 
-To handle the window, OpenGL uses a Viewport. CLinch has a Viewport object so lets use it. We also need a transform for the projection matrix. (We'll create both later in the `(init)` function):
+To handle the window, OpenGL uses a Viewport. CLinch has a Viewport object so lets use it. We also need a transform for the projection matrix. (We'll the viewport object later in the `(init)` function):
 
     (defvar viewport)
     (defvar projection-matrix)
+
     (defun window-size-callback (width height)
       (clinch::quick-set viewport 0 0 width height)
       (clinch::render viewport)
-  
-      (setf projection-matrix (clinch::make-perspective-transform (/ (* 65 pi) 360) (/ width height) .25 100))
-     
+      (setf projection-matrix (clinch:make-orthogonal-transform width height .25 100))
+      
       (gl:matrix-mode :projection)
       (gl:load-matrix projection-matrix)
       (gl:matrix-mode :modelview)
       (gl:load-identity))
 
+As you can see, we also added a few lines to set the viewport (quickset just keeps us from needing a four line setf) and create projection matrix. It also sets the projection matrix and resets the modelview matrix to the identity. I've used the clinch: and gl: prefixes to make it clear where each function resides. 
 
-    (defun window-size-callback (width height)
-      (format t "Resize called with: w=~A h=~A~%" width height)
-      (clinch::quick-set viewport 0 0 width height)
-      (clinch::render viewport)
-  
-      (setf lens (clinch::make-perspective-transform (/ (* 65 pi) 360) (/ width height) .25 100))
-      (setf lens-1 (sb-cga:inverse-matrix lens))
-      
-      (gl:matrix-mode :projection)
-      (gl:load-matrix lens)
-      (gl:matrix-mode :modelview)
-      (gl:load-identity))
+Next is the (init) function. First it needs to create the viewport object. Next it must register the window resize handler. 
