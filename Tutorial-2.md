@@ -87,7 +87,7 @@ After these buffers are created, we need to tie them together into something we 
 
 Notice the :stride, :qtype and :target arguments for the buffers. The stride is simply the number of values for each point. This is 3 for the 3D point positions and 1 for their indexes. Target is something OpenGL uses internally. Just use the default unless it is an index buffer then use :element-array-buffer. the :qtype is the OpenGL type of the buffer. It defaults to :float but we need :unsigned-int for the indexes. Finally, the data should be self explanatory. 
 
-At the end of the program we need to release our buffers. Clinch uses the clinch:unload function for this. To clean things up, I've moved the viewport and projection-matrix variables to the top of the file and here is what you should have:
+For the (main-loop) I've added a call to set the clear color (I like blue) and then clear the screen. It then renders the triangle entity with clinch:render. At the end of the program we need to release our buffers. Clinch uses the clinch:unload function for this. To clean things up, I've moved the viewport and projection-matrix variables to the top of the file and here is what you should have:
 
     (ql:quickload :cl-glfw)
     (ql:quickload :clinch)
@@ -104,11 +104,11 @@ At the end of the program we need to release our buffers. Clinch uses the clinch
       (glfw:set-window-size-callback #'window-size-callback)
     
       (setf triangle-point-buffer 
-    	(make-instance 'clinch:buffer 
-    		       :Stride 3
-    		       :data '(   0.0  100.0 -1.0
-    			       -100.0 -100.0 -1.0
-    			       100.0 -100.0 -1.0)))
+        (make-instance 'clinch:buffer 
+	               :Stride 3
+		       :data '(   0.0  100.0 -1.0
+			       -100.0 -100.0 -1.0
+			        100.0 -100.0 -1.0)))
     
       (setf triangle-indices-buffer 
     	(make-instance 'clinch:buffer :qtype :unsigned-int
