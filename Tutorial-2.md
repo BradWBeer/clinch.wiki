@@ -35,6 +35,25 @@ In order to make this window do anything interesting we have to do a little behi
 
 First, we need to handle window resize events. If we don't then our picture will be warped whenever we resize our window. To handle this lets add a window-size-callback function:
 
+   (defun window-size-callback (width height)
+    )
+
+To handle the window, OpenGL uses a Viewport. CLinch has a Viewport object so lets use it. We also need a transform for the projection matrix. (We'll create both later in the `(init)` function):
+
+    (defvar viewport)
+    (defvar projection-matrix)
+    (defun window-size-callback (width height)
+      (clinch::quick-set viewport 0 0 width height)
+      (clinch::render viewport)
+  
+      (setf projection-matrix (clinch::make-perspective-transform (/ (* 65 pi) 360) (/ width height) .25 100))
+     
+      (gl:matrix-mode :projection)
+      (gl:load-matrix projection-matrix)
+      (gl:matrix-mode :modelview)
+      (gl:load-identity))
+
+
     (defun window-size-callback (width height)
       (format t "Resize called with: w=~A h=~A~%" width height)
       (clinch::quick-set viewport 0 0 width height)
@@ -47,4 +66,3 @@ First, we need to handle window resize events. If we don't then our picture will
       (gl:load-matrix lens)
       (gl:matrix-mode :modelview)
       (gl:load-identity))
-
