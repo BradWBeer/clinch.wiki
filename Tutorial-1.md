@@ -12,5 +12,42 @@ Finally, go to your "~/quicklisp/local-projects/" directory (this will be differ
 
 `git clone http://github.com/BradWBeer/CLinch.git`
 
-This should create a directory named "CLinch". If you don't have git, you can find it [here](http://git-scm.com/). 
+This should create a directory named "CLinch". If you don't have git, you can find it [here](http://git-scm.com/). In you slime session load CLinch with the following to verify everything works:
 
+`(quicklisp:quickload :clinch)`
+
+Congratulations, you're system should be setup properly for CLinch.
+
+# Creating a Window
+
+In order to creating a window, we need to load up our windowing library CL-GLFW and CLinch. So open up a new file (I named my "tutorial01.lisp") and add the following lines:
+
+'(ql:quickload :cl-glfw)
+(ql:quickload :clinch)'
+
+
+
+'(defun init ()
+  )
+
+(defun main-loop ()
+  )
+
+(defun clean-up ()
+  )
+
+(defun start ()
+  (declare (optimize (speed 3)))
+  (glfw:do-window (:redbits 8
+			    :greenbits 8
+			    :bluebits 8
+			    :alphabits 8
+			    :depthbits 16
+			    :opengl-version-major 3
+			    :opengl-version-minor 1)
+    ((init))
+
+    (main-loop))
+
+  ;; End Program
+  (clean-up))'
