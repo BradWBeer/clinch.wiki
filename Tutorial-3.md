@@ -6,3 +6,35 @@ OpenGL uses a C-like language to create shaders. It takes strings which hold the
 
 In this tutorial, we will create a shader program (made of a vertex and fragment shader) with an attribute and a uniform. We will take the triangle from the previous example and add color to each vertex using a buffer (list of color values). We will also set a shader-wide value (uniform) for the transparency. The result will be a triangle which will interpolate the color from each point of the triangle across the entire triangle and will change from fully transparent to fully opaque. This may not be the best way to accomplish this, but it's a simple example which demonstrates uniforms and attributes. 
 
+# Shader Source
+
+First we will need a variable for the shader object, alpha value, vertex shader source and fragment shader source:
+    
+    (defvar shader)
+    (defvar alpha)
+
+    ;; alpha is the amount of alpha to use
+    ;; vertexColor is the color value of the vertex
+    ;; fragmentColor takes the vertexColors, mixes them by distance and sends them to the fragment shader
+    (defvar vertex-shader-source
+          "
+    #version 120
+
+    uniform  float alpha;
+    attribute vec3 vertexColor;
+    varying   vec4 fragmentColor;
+
+    void main() {
+                gl_Position = ftransform();
+                fragmentColor = vec4(vertexColor, alpha);
+            }")
+    
+    (defvar fragment-shader-source
+          "
+    #version 120
+    varying vec4 fragmentColor;
+    void main() {
+                gl_FragColor = fragmentColor;
+            }")
+
+
