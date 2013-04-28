@@ -1,4 +1,4 @@
-1. Basic CLinch
+# Basic CLinch
 
 1. #[The First Window](Tutorial 1)
 
