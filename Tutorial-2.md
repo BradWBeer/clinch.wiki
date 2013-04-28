@@ -83,7 +83,7 @@ After these buffers are created, we need to tie them together into something we 
       (setf triangle 
 	    (make-instance 'clinch:entity
 		           :indexes triangle-indices-buffer 
-		           :values `((:vertices triangle-point-buffer)))))
+		           :values `((:vertices ,triangle-point-buffer)))))
 
 Notice the :stride, :qtype and :target arguments for the buffers. The stride is simply the number of values for each point. This is 3 for the 3D point positions and 1 for their indexes. Target is something OpenGL uses internally. Just use the default unless it is an index buffer then use :element-array-buffer. the :qtype is the OpenGL type of the buffer. It defaults to :float but we need :unsigned-int for the indexes. Finally, the data should be self explanatory. 
 
@@ -119,7 +119,7 @@ For the (main-loop) I've added a call to set the clear color (I like blue) and t
       (setf triangle 
     	(make-instance 'clinch:entity
     		       :indexes triangle-indices-buffer 
-    		       :values `((:vertices triangle-point-buffer)))))
+    		       :values `((:vertices ,triangle-point-buffer)))))
      
     (defun main-loop ()
       (gl:clear-color 0.0 0.0 1.0 0.0)
