@@ -22,19 +22,18 @@ Congratulations, you're system should be setup properly for CLinch.
 
 In order to creating a window, we need to load up our windowing library CL-GLFW and CLinch. So open up a new file (I named my "tutorial01.lisp") and add the following lines:
 
-'(ql:quickload :cl-glfw)
-(ql:quickload :clinch)'
+`(ql:quickload :cl-glfw)`
 
+`(ql:quickload :clinch)`
 
+`(defun init ()
+  )`
 
-'(defun init ()
-  )
+`(defun main-loop ()
+  )`
 
-(defun main-loop ()
-  )
-
-(defun clean-up ()
-  )
+`(defun clean-up ()
+  )`
 
 (defun start ()
   (declare (optimize (speed 3)))
