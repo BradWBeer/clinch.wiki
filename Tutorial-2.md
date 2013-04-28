@@ -38,7 +38,7 @@ First, we need to handle window resize events. If we don't then our picture will
    (defun window-size-callback (width height)
     )
 
-To handle the window, OpenGL uses a Viewport. CLinch has a Viewport object so lets use it. We also need a transform for the projection matrix. (We'll the viewport object later in the `(init)` function):
+To handle the window, OpenGL uses a Viewport. CLinch has a Viewport object so lets use it. We also need a transform for the projection matrix. (We'll create the viewport object later in the `(init)` function):
 
     (defvar viewport)
     (defvar projection-matrix)
