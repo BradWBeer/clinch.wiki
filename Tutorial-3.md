@@ -37,7 +37,7 @@ First we will need a variable for the shader object, alpha value, vertex shader 
                 gl_FragColor = fragmentColor;
             }")
 
-Next, under the other triangle variables, we add `(defvar triangle-color-buffer)` for the color buffer. This will hold a list of colors for each vertex. The we need to add to our (init) function.
+I could have used a file to hold the shader sources but I chose simple strings for clarity. Next, under the other triangle variables, we add `(defvar triangle-color-buffer)` for the color buffer. This will hold a list of colors for each vertex. Now we need to add to our (init) function.
 
 
     (defun init ()
@@ -52,7 +52,6 @@ Next, under the other triangle variables, we add `(defvar triangle-color-buffer)
 
 
       (setf shader (make-instance 'clinch:shader
-                                  :name "shader"
                                   :vertex-shader-text vertex-shader-source
                                   :fragment-shader-text fragment-shader-source
                                   :attributes '(("vertexColor" :float))
@@ -80,7 +79,6 @@ Next, under the other triangle variables, we add `(defvar triangle-color-buffer)
                                    0.0 1.0 0.0 
                                    0.0 0.0 1.0)))
 
-
       (setf triangle 
             (make-instance 'clinch:entity
                            :shader  shader
@@ -89,3 +87,8 @@ Next, under the other triangle variables, we add `(defvar triangle-color-buffer)
                                      (:attribute "vertexColor" ,triangle-color-buffer)
                                      (:uniform "alpha" alpha)))))
 
+You will notice we set alpha to .5. This sets transparency to half to start. Then we have a new gl:enable function. This sets up OpenGL properly for using alpha. Notice that we can simply call into OpenGL when we need to. The blend-func tells OpenGL how to mix the colors. 
+
+Next we create a clinch:shader object. This object take the shader sources and a list of the attributes and uniforms and each item's type. Notice that this is the base type, not how long it is. So vec3 become a float while alpha remains a float. Creating the shader object compiles and links the sources and also maps the attribute and uniform "names". 
+
+The next change is the addition of the triangle-color-buffer. There is nothing new here, we just use this buffer for something different, namely holding color data instead of position data.
