@@ -1,0 +1,3 @@
+# Shaders
+
+If you don't know what shaders are, then you may want to learn about them before proceeding. In review, shaders are little programs which modify vertexes and fragment (pixels). Your program feeds data to the vertex shader and the vertex shader feeds data to the fragment shader. Finally, the fragment shader feeds its data to a texture (ususally the screen). OpenGL uses a C-like language to create shaders. CLinch uses strings to hold 
