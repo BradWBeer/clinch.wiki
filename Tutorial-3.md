@@ -80,3 +80,12 @@ Next, under the other triangle variables, we add `(defvar triangle-color-buffer)
                                    0.0 1.0 0.0 
                                    0.0 0.0 1.0)))
 
+
+      (setf triangle 
+            (make-instance 'clinch:entity
+                           :shader  shader
+                           :indexes triangle-indices-buffer 
+                           :values `((:vertices ,triangle-point-buffer)
+                                     (:attribute "vertexColor" ,triangle-color-buffer)
+                                     (:uniform "alpha" alpha)))))
+
