@@ -35,7 +35,7 @@ Now we need some placeholder functions for initialization, clean-up and the main
     (defun clean-up ()
       )
 
-Finally, we can add the start function. This will create the window and call the various functions we defined. It doesn't seem like it does much, but creating an OpenGL window is a tedious task and this almost can be done from memory. 
+Finally, we can add the start function. This will create the window and call the various functions we defined. It doesn't seem like it does much, but creating an OpenGL window is a tedious task and this can almost be done from memory. 
 
     (defun start ()
       (declare (optimize (speed 3)))
@@ -54,4 +54,4 @@ Finally, we can add the start function. This will create the window and call the
       ;; End Program
       (clean-up))
 
-Save, load the file and run `(start)`. You should see a black window with the title "Tutorial 1". In the next tutorial we will make some simple shapes!
+Save, load the file and run `(start)`. You should see a black window with the title "Tutorial 1". Hopefully it was fairly easy. In the [next tutorial](Tutorial 2) we will make some simple shapes!
