@@ -1,4 +1,6 @@
-# Basic CLinch #
+# Basic Clinch
+
+Starting level tutorials, for those who know OpenGL but don't know CLinch.
 
 ## [The First Window](Tutorial 1) ##
 
