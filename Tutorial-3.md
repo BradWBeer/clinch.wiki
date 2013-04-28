@@ -37,4 +37,46 @@ First we will need a variable for the shader object, alpha value, vertex shader 
                 gl_FragColor = fragmentColor;
             }")
 
+Next, under the other triangle variables, we add `(defvar triangle-color-buffer)` for the color buffer. This will hold a list of colors for each vertex. The we need to add to our (init) function.
+
+
+    (defun init ()
+
+      (setf alpha .5)
+
+      (setf viewport (make-instance 'clinch:viewport))
+      (glfw:set-window-size-callback #'window-size-callback)
+
+      (gl:enable :blend :depth-test :line-smooth :point-smooth :polygon-smooth :texture-2d)
+      (%gl:blend-func :src-alpha :one-minus-src-alpha)
+
+
+      (setf shader (make-instance 'clinch:shader
+                                  :name "shader"
+                                  :vertex-shader-text vertex-shader-source
+                                  :fragment-shader-text fragment-shader-source
+                                  :attributes '(("vertexColor" :float))
+                                  :uniforms   '(("alpha" :float))))
+
+
+      (setf triangle-point-buffer 
+            (make-instance 'clinch:buffer 
+                           :Stride 3
+                           :data '(   0.0  100.0 -1.0
+                                   -100.0 -100.0 -1.0
+                                    100.0 -100.0 -1.0)))
+
+      (setf triangle-indices-buffer 
+            (make-instance 'clinch:buffer 
+                           :qtype :unsigned-int
+                           :target :element-array-buffer
+                           :Stride 1
+                           :data '(0 1 2)))
+
+      (setf triangle-color-buffer 
+	    (make-instance 'clinch:buffer 
+                           :Stride 3
+                           :data '(1.0 0.0 0.0 
+                                   0.0 1.0 0.0 
+                                   0.0 0.0 1.0)))
 
