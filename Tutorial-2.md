@@ -71,8 +71,8 @@ After these buffers are created, we need to tie them together into something we 
 	    (make-instance 'clinch:buffer 
 		           :Stride 3
 		           :data '(   0.0  100.0 -1.0
-			           -100.0 -100.0 -1.0
-			            100.0 -100.0 -1.0)))
+			               -100.0 -100.0 -1.0
+			                100.0 -100.0 -1.0)))
 
       (setf triangle-indices-buffer 
 	    (make-instance 'clinch:buffer :qtype :unsigned-int
@@ -107,8 +107,8 @@ For the (main-loop) I've added a call to set the clear color (I like blue) and t
         (make-instance 'clinch:buffer 
 	               :Stride 3
 		       :data '(   0.0  100.0 -1.0
-			       -100.0 -100.0 -1.0
-			        100.0 -100.0 -1.0)))
+	    		       -100.0 -100.0 -1.0
+	    		        100.0 -100.0 -1.0)))
     
       (setf triangle-indices-buffer 
     	(make-instance 'clinch:buffer :qtype :unsigned-int
@@ -158,4 +158,4 @@ For the (main-loop) I've added a call to set the clear color (I like blue) and t
       ;; End Program
       (clean-up))
 
-Again, type `(start)` in the REPL. It seems like a lot, but what we've done usually takes pages of code in other languages and libraries. Currently, there is no color. For that we must use something called a shader which will learn about [in the next tutorial](tutorial 3).
+Again, type `(start)` in the REPL. This time, however, you should see a white triangle on a blue background. It seems like a lot, but what we've done usually takes pages of code in other languages and libraries. Currently, there is no color. For that we must use something called a shader which will learn about [in the next tutorial](tutorial 3).
