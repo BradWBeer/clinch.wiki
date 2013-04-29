@@ -92,15 +92,15 @@ Next we need to create our buffers and the entity itself. Remember, the clinch:e
                          :Stride 1
                          :data '(0 1 2)))
 
-   (setf cube-point-buffer 
+    (setf cube-point-buffer 
           (make-instance 'clinch:buffer 
                          :Stride 3
                          :data '(   0.0  100.0 -1.0
                                  -100.0 -100.0 -1.0
                                   100.0 -100.0 -1.0)))
 
-   (setf cube-normal-buffer 
-      (make-instance 'clinch:buffer 
+    (setf cube-normal-buffer 
+          (make-instance 'clinch:buffer 
                          :Stride 3
                          :data '(1.0 0.0 0.0 
                                  0.0 1.0 0.0 
