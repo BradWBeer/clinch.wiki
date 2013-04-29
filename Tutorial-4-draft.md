@@ -12,3 +12,32 @@ This should give us a 65 degree wide view. Next, we are making a cube, which is 
 
     (gl:enable :blend :depth-test :line-smooth :point-smooth :polygon-smooth :texture-2d :cull-face)
 
+Now the points of our entity are being transformed properly. Now we need to create a shader which takes our vertex position, color, vertex normal, and a ambient light value and light direction. We'll make this simple and take the dot product of the opposite of the light's direction. This doesn't include specular highlights The ambient light, light intensity and light direction should be uniform across all our vertexes (see what I did there?). Vertices and normals can be handled with special OpenGL attributes. The rest should be named attributes. So let's define them first:
+
+    ;; ambientLight   The lowest amount of light to use. An RGB value.
+    ;; lightIntensity The maximum power of the light.    An RGB value.
+    ;; lightDirection The direction of the light source. An XYZ value.
+    ;; vertexColor is the color value of the vertex.     An RGB value.
+    ;; fragmentColor takes the vertexColors, mixes them by distance and sends them to the fragment shader
+    (defvar vertex-shader-source
+          "
+    #version 120
+
+    uniform  vec3  ambientLight
+    uniform  float alpha;
+    attribute vec3 vertexColor;
+    varying   vec4 fragmentColor;
+
+    void main() {
+                gl_Position = ftransform();
+                fragmentColor = vec4(vertexColor, alpha);
+            }")
+    
+    (defvar fragment-shader-source
+          "
+    #version 120
+    varying vec4 fragmentColor;
+    void main() {
+                gl_FragColor = fragmentColor;
+            }")
+
