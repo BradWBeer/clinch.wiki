@@ -19,18 +19,28 @@ Now the points of our entity are being transformed properly. Now we need to crea
     ;; lightDirection The direction of the light source. An XYZ value.
     ;; vertexColor is the color value of the vertex.     An RGB value.
     ;; fragmentColor takes the vertexColors, mixes them by distance and sends them to the fragment shader
+
+Nothing unexpected except the fragmentColor, but we need it to send the proper color to the fragment itself. A couple of things to notice: One, the light direction is reversed so the dot product (
+
     (defvar vertex-shader-source
           "
     #version 120
 
-    uniform  vec3  ambientLight
-    uniform  float alpha;
-    attribute vec3 vertexColor;
-    varying   vec4 fragmentColor;
+    uniform   vec3  ambientLight;
+    uniform   vec3  lightIntensity;
+    uniform   vec3  lightDirection;
+    attribute vec3  vertexColor;
+    varying   vec4  fragmentColor;
 
     void main() {
                 gl_Position = ftransform();
-                fragmentColor = vec4(vertexColor, alpha);
+                float power = dot(-lightDirection, gl_NormalMatrix * gl_Normal);
+                if(power > 0) {
+                    float lighting = power * lightIntensity;
+                    fragmentColor = vec4(vertexColor, 1) * (ambientLight + lighting);
+                }
+                else
+                fragmentColor = vec4(vertexColor, 1) * ambientLight;
             }")
     
     (defvar fragment-shader-source
