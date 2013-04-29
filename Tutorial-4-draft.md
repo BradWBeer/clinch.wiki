@@ -16,11 +16,11 @@ Now the points of our entity are being transformed properly. Now we need to crea
 
     ;; ambientLight   The lowest amount of light to use. An RGB value.
     ;; lightIntensity The maximum power of the light.    An RGB value.
-    ;; lightDirection The direction of the light source. An XYZ value.
+    ;; lightDirection The direction of the light source. An XYZ normal value.
     ;; vertexColor is the color value of the vertex.     An RGB value.
     ;; fragmentColor takes the vertexColors, mixes them by distance and sends them to the fragment shader
 
-Nothing unexpected except the fragmentColor, but we need it to send the proper color to the fragment itself. A couple of things to notice: One, the light direction is reversed so the dot product (
+Nothing unexpected except the fragmentColor, but we need it to send the proper color to the fragment itself. Now we are ready to create the shading shaders: 
 
     (defvar vertex-shader-source
           "
@@ -34,13 +34,14 @@ Nothing unexpected except the fragmentColor, but we need it to send the proper c
 
     void main() {
                 gl_Position = ftransform();
-                float power = dot(-lightDirection, gl_NormalMatrix * gl_Normal);
+                float power = dot(normalize(-lightDirection), gl_NormalMatrix * gl_Normal);
                 if(power > 0) {
                     float lighting = power * lightIntensity;
                     fragmentColor = vec4(vertexColor, 1) * (ambientLight + lighting);
                 }
-                else
+                else {
                 fragmentColor = vec4(vertexColor, 1) * ambientLight;
+                }
             }")
     
     (defvar fragment-shader-source
@@ -50,4 +51,5 @@ Nothing unexpected except the fragmentColor, but we need it to send the proper c
     void main() {
                 gl_FragColor = fragmentColor;
             }")
+A couple things to notice: One, the light direction is reversed so the dot product (which is a measure of how much two vectors overlap) is correct. Otherwise, the opposite of what we wanted would happen. Second, if the dot product is negative, we ignore it. Otherwise we will have created negative light! 
 
