@@ -136,9 +136,30 @@ Next we need to create our buffers and the entity itself. Remember, the clinch:e
     (setf cube-normal-buffer 
           (make-instance 'clinch:buffer 
                          :Stride 3
-                         :data '(1.0 0.0 0.0 
-                                 0.0 1.0 0.0 
-                                 0.0 0.0 1.0)))
+                         :data '( 0.0  0.0  1.0
+                                  0.0  0.0  1.0
+                                  0.0  0.0  1.0
+                                  0.0  0.0  1.0
+                                  0.0 -1.0  0.0
+                                  0.0 -1.0  0.0
+                                  0.0 -1.0  0.0
+                                  0.0 -1.0  0.0
+                                  0.0  0.0 -1.0
+                                  0.0  0.0 -1.0
+                                  0.0  0.0 -1.0
+                                  0.0  0.0 -1.0
+                                  0.0  1.0  0.0
+                                  0.0  1.0  0.0
+                                  0.0  1.0  0.0
+                                  0.0  1.0  0.0
+                                  1.0  0.0  0.0
+                                  1.0  0.0  0.0
+                                  1.0  0.0  0.0
+                                  1.0  0.0  0.0
+                                 -1.0  0.0  0.0
+                                 -1.0  0.0  0.0
+                                 -1.0  0.0  0.0
+                                 -1.0  0.0  0.0)))
 
     (setf cube-color-buffer 
       (make-instance 'clinch:buffer 
