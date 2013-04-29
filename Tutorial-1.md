@@ -44,9 +44,7 @@ Finally, we can add the start function. This will create the window and call the
                        :greenbits 8
                        :bluebits 8
                        :alphabits 8
-                       :depthbits 16
-                       :opengl-version-major 3
-                       :opengl-version-minor 1)
+                       :depthbits 16)
         ((init))
 
         (main-loop))
