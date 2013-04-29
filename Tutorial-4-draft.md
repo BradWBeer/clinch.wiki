@@ -85,41 +85,40 @@ A couple things to notice: One, the light direction is reversed so the dot produ
 Next we need to create our buffers and the entity itself. Remember, the clinch:entity is where the shader data is set:
 
 
-  (setf cube-indices-buffer 
-        (make-instance 'clinch:buffer 
-                       :qtype :unsigned-int
-                       :target :element-array-buffer
-                       :Stride 1
-                       :data '(0 1 2)))
+    (setf cube-indices-buffer 
+          (make-instance 'clinch:buffer 
+                         :qtype :unsigned-int
+                         :target :element-array-buffer
+                         :Stride 1
+                         :data '(0 1 2)))
 
- (setf cube-point-buffer 
-        (make-instance 'clinch:buffer 
-                       :Stride 3
-                       :data '(   0.0  100.0 -1.0
-                               -100.0 -100.0 -1.0
-                                100.0 -100.0 -1.0)))
+   (setf cube-point-buffer 
+          (make-instance 'clinch:buffer 
+                         :Stride 3
+                         :data '(   0.0  100.0 -1.0
+                                 -100.0 -100.0 -1.0
+                                  100.0 -100.0 -1.0)))
 
- (setf cube-normal-buffer 
-    (make-instance 'clinch:buffer 
-                       :Stride 3
-                       :data '(1.0 0.0 0.0 
-                               0.0 1.0 0.0 
-                               0.0 0.0 1.0)))
+   (setf cube-normal-buffer 
+      (make-instance 'clinch:buffer 
+                         :Stride 3
+                         :data '(1.0 0.0 0.0 
+                                 0.0 1.0 0.0 
+                                 0.0 0.0 1.0)))
 
-  (setf cube-color-buffer 
-    (make-instance 'clinch:buffer 
-                       :Stride 3
-                       :data '(1.0 0.0 0.0 
-                               0.0 1.0 0.0 
-                               0.0 0.0 1.0)))
+    (setf cube-color-buffer 
+      (make-instance 'clinch:buffer 
+                         :Stride 3
+                         :data '(1.0 0.0 0.0 
+                                 0.0 1.0 0.0 
+                                 0.0 0.0 1.0)))
 
- 
-  (setf cube 
-        (make-instance 'clinch:entity
-                       :shader  shader
-                       :indexes cube-indices-buffer 
-                       :values `((:vertices ,cube-point-buffer)
-                                 (:attribute "vertexColor" ,cube-color-buffer)
-                                 (:uniform "ambientLight" ambientLight)
-                                 (:uniform "lightIntensity" lightIntensity)
-                                 (:uniform "lightDirection" lightDirection)))))
+    (setf cube 
+          (make-instance 'clinch:entity
+                         :shader  shader
+                         :indexes cube-indices-buffer 
+                         :values `((:vertices ,cube-point-buffer)
+                                   (:attribute "vertexColor" ,cube-color-buffer)
+                                   (:uniform "ambientLight" ambientLight)
+                                   (:uniform "lightIntensity" lightIntensity)
+                                   (:uniform "lightDirection" lightDirection)))))
