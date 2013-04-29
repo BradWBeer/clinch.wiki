@@ -189,7 +189,7 @@ Next we need to create our buffers and the entity itself. Remember, the clinch:e
                                  0.0 0.0 1.0
                                  0.0 0.0 1.0)))
 
-(setf cube-texcoord-buffer 
+    (setf cube-texcoord-buffer 
       (make-instance 'clinch:buffer 
                          :Stride 3
                          :data '(0.0 1.0
