@@ -21,9 +21,7 @@ First, copy the file from the previous tutorial. Here it is so you don't need to
                        :greenbits 8
                        :bluebits 8
                        :alphabits 8
-                       :depthbits 16
-                       :opengl-version-major 3
-                       :opengl-version-minor 1)
+                       :depthbits 16)
         ((init))
 
         (main-loop))
@@ -57,7 +55,7 @@ As you can see, we also added a few lines to set the viewport (quickset just kee
 
 Next is the (init) function. First it needs to create the viewport object. Next it must register the window resize handler. And finally we can get to the business at hand, which is to draw something on the screen. Modern 3D graphics libraries use three numbers to keep the position of a single point. They also, generally, create all other shapes out of triangles. CLinch assumes you will be using triangles, as this simplifies the program and most graphics libraries do this behind the scenes anyway. So really, every 3D (or 2D even) shape  is just a collection of triangles. In order to draw a few thousand triangles it's nice to keep all the various points together in a list and have another list which tells the library which ones to use and in what order. So you end up with a list of floating value triples (one for each point) and a list of integer triples (one for each triangle). We keep lists in things called buffers which stay in the graphics card's memory. So we'll create two clinch:buffers, triangle-point-buffer and triangle-indices-buffer respectively. 
 
-After these buffers are created, we need to tie them together into something we can draw. This is so we can use the same buffers in multiple items. We call these object clinch:entities. Entities always take a list of indexes but may or may not take other types of data. (I'll explain that in a later tutorial.) Because of this, entities take a list of other buffers and values to use later. There is a special one called "vertices" which we will use here. If you already know OpenGL, this is for use in a shader and the special names are reserved for the predefined opengl buffers. (Notice we used OpenGL version 3.1) This program uses the default shader, which just makes everything white. Here is the final `(init)` code:
+After these buffers are created, we need to tie them together into something we can draw. This is so we can use the same buffers in multiple items. We call these object clinch:entities. Entities always take a list of indexes but may or may not take other types of data. (I'll explain that in a later tutorial.) Because of this, entities take a list of other buffers and values to use later. There is a special one called "vertices" which we will use here. If you already know OpenGL, this is for use in a shader and the special names are reserved for the predefined opengl buffers. This program uses the default shader, which just makes everything white. Here is the final `(init)` code:
 
     (defvar triangle)
     (defvar triangle-point-buffer)
@@ -148,9 +146,7 @@ For the (main-loop) I've added a call to set the clear color (I like blue) and t
                        :greenbits 8
                        :bluebits 8
                        :alphabits 8
-                       :depthbits 16
-                       :opengl-version-major 3
-                       :opengl-version-minor 1)
+                       :depthbits 16)
         ((init))
 
         (main-loop))
