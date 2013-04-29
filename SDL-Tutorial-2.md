@@ -67,8 +67,7 @@ After these buffers are created, we need to tie them together into something we 
     
     (defun init ()
       (setf viewport (make-instance 'clinch:viewport))
-      (glfw:set-window-size-callback #'window-size-callback)
-
+   
         (setf triangle-point-buffer 
 	    (make-instance 'clinch:buffer 
 		           :Stride 3
@@ -91,7 +90,7 @@ Notice the :stride, :qtype and :target arguments for the buffers. The stride is 
 
 For the (main-loop) I've added a call to set the clear color (I like blue) and then clear the screen. It then renders the triangle entity with clinch:render. At the end of the program we need to release our buffers. Clinch uses the clinch:unload function for this. To clean things up, I've moved the viewport and projection-matrix variables to the top of the file and here is what you should have:
 
-    (ql:quickload :cl-glfw)
+    (ql:quickload :lispbuilder-sdl)
     (ql:quickload :clinch)
 
     (defvar viewport)
@@ -103,7 +102,6 @@ For the (main-loop) I've added a call to set the clear color (I like blue) and t
 
     (defun init ()
       (setf viewport (make-instance 'clinch:viewport))
-      (glfw:set-window-size-callback #'window-size-callback)
     
       (setf triangle-point-buffer 
         (make-instance 'clinch:buffer 
@@ -144,18 +142,21 @@ For the (main-loop) I've added a call to set the clear color (I like blue) and t
       (gl:load-identity))
 
     (defun start ()
-      (declare (optimize (speed 3)))
-      (glfw:do-window (:title "Tutorial 2"
-                       :redbits 8
-                       :greenbits 8
-                       :bluebits 8
-                       :alphabits 8
-                       :depthbits 16)
-        ((init))
-
-        (main-loop))
-
-      ;; End Program
-      (clean-up))
+      (sdl:with-init ()
+        (sdl:window 400 300
+                    :flags sdl-cffi::sdl-opengl
+		    :resizable t
+		    :double-buffer t
+		    :title-caption "Tutorial 1"
+		    :icon-caption "Tutorial 1")
+        (init)
+        (window-size-callback 400 300)
+        (setf (sdl:frame-rate) 60)
+        (sdl:with-events ()
+          (:quit-event () t)
+          (:idle ()         
+	         (main-loop)
+	         (sdl:update-display)))
+        (clean-up)))
 
 Again, type `(start)` in the REPL. This time, however, you should see a white triangle on a blue background. It seems like a lot, but what we've done usually takes pages of code in other languages and libraries. Currently, there is no color. For that we must use something called a shader which will learn about [in the next tutorial](tutorial 3).
