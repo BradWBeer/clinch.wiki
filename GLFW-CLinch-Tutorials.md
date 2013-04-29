@@ -13,3 +13,23 @@ Create your first image and learn about buffers and entities.
 ## [The First Shader](GLFW Tutorial 3) ##
 
 Create your first shader and send it render data using attributes and uniforms.
+
+## The First 3D Object ##
+
+Create a rotating cube with simple shading and a light source.
+
+## The First Texture ##
+
+Create a texture from an image file and display it on a 3D object.
+
+## The First Dynamic Texture ##
+
+Draw a vector graphic design on your 3D object.
+
+## The First Dynamic Text ##
+
+Write text on your 3D object.
+
+## The First Import ##
+
+Use the clAssimp library to import a mesh.
