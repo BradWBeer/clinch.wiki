@@ -6,6 +6,8 @@ In order to move from our 2D world into a 3D world, we have a bit work to do. Fi
 
 Before starting any project, we should decide what we want to accomplish. Let's make a spinning cube where each side is a different color. We'll need some variable to hold the cube's data:
 
+    (defvar rotate-node)
+    (defvar translate-node)
     (defvar cube)
     (defvar cube-indices-buffer)
     (defvar cube-point-buffer)
@@ -122,3 +124,6 @@ Next we need to create our buffers and the entity itself. Remember, the clinch:e
                                    (:uniform "ambientLight" ambientLight)
                                    (:uniform "lightIntensity" lightIntensity)
                                    (:uniform "lightDirection" lightDirection)))))
+
+
+Again, please remember the difference between the escaped items in the quasi-quote (escaped items use the value, while the non-escaped use the variable name). We have created the shader and the object, but there are still a couple of minor details to finish. Presently, the cube sits at the origin, so we are sitting inside our cube. Also, since we are culling the backsides, we won't see anything. We need to create a couple transforms to rotate the cube and then translated it out a few units. CLinch uses the sb-cga library for its vector spaces so we could just use that. CLinch also encapsulates these inside the clinch:node objects so we don't need to manipulate them directly. Nodes are hierarchical structures which hold a 3 dimensional transform and other nodes and entities. If you change a node it will remember your changes and then update its child nodes when you render or update it. It will also render its entity children on a render. For this tutorial we will need two nodes, one for the rotation and one for the translation. We could use one node for both, but we would need to clear it, rotate, then translate it. This way we only need to make a single clinch:rotate call.
