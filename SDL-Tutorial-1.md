@@ -55,4 +55,4 @@ Finally, we can add the start function. This will create the window and call the
 	         (sdl:update-display)))
         (clean-up)))
 
-Save, load the file and run `(start)`. You should see a black window with the title "Tutorial 1". Hopefully it was fairly easy. In the [next tutorial](Tutorial 2) we will make some simple shapes!
+Save, load the file and run `(start)`. You should see a black window with the title "Tutorial 1". Hopefully it was fairly easy. In the [next tutorial](GLFW Tutorial 2) we will make some simple shapes!
