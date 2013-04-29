@@ -14,6 +14,10 @@ Create your first image and learn about buffers and entities.
 
 Create your first shader and send it render data using attributes and uniforms.
 
+## The First 3D Object ##
+
+Create a rotating cube with simple shading and a light source.
+
 ## The First Texture ##
 
 Create a texture from an image file and display it on a 3D object.
