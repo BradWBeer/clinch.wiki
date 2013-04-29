@@ -6,5 +6,9 @@ Before starting any project, we should decide what we want to accomplish. Let's 
 
 Let's start by changing our projection matrix. In the window-size-callback change the projection-matrix to this:
 
-      (setf lens (clinch::make-perspective-transform (/ (* 65 pi) 360) (/ width height) .25 100))
+    (setf lens (clinch::make-perspective-transform (clinch:degrees->radians 65) (/ width height) .25 100))
+
+This should give us a 65 degree wide view. Next, we are making a cube, which is a closed shape, we don't need to draw the backsides of our triangles. To do this change add :cull-face to our gl:enable line:
+
+    (gl:enable :blend :depth-test :line-smooth :point-smooth :polygon-smooth :texture-2d :cull-face)
 
