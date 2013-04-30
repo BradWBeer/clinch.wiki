@@ -84,17 +84,17 @@ Now we need to make a simple state machine and some functions to fire events. Th
 
     ;; This takes a single state and object (like a character) and returns a list
     (defun do-event (state event &key (test #'eql))
-      (let ((search (or (assoc event    (state-events state) :test test)
-	    	    (assoc :DEFAULT (state-events state) :test #'eq))))
-        (if search 
-	    (destructuring-bind (event handler states) search
-	      (funcall handler event states)
-	      states)
-	    (list state))))
+      (let ((search (or (assoc event (state-events state) :test test)
+                        (assoc :DEFAULT (state-events state) :test #'eq))))
+              (if search 
+                  (destructuring-bind (event handler states) search
+                     (funcall handler event states)
+	             states)
+                  (list state))))
 	
 
     (defun fire-event (states event &key (test #'eql))
       (map 'list (lambda (x)
-	           (do-event x event :test test))
+                    (do-event x event :test test))
            states))
 
