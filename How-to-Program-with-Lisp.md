@@ -300,7 +300,7 @@ Funny how something so simple can be so difficult. Again, it's a good thing we a
 
     (macroexpand '(make-state-machine 
 		     _L
-       		    (_L  'L
+            (_L  'L
                          (#\L (lambda (&rest args) (print "FOUND L!")) _I)
                          (:DEFAULT (lambda (&rest args) (print "NO MATCH!")) _L))
 		    (_I  'I
@@ -311,7 +311,34 @@ Funny how something so simple can be so difficult. Again, it's a good thing we a
                          (:DEFAULT (lambda (&rest args) (print "NO MATCH!")) _L))
 		    (_P  'P
                          (#\P (lambda (&rest args) (print "FOUND P!")) END)
-                         (:DEFAULT (lambda (&rest args) (print "NO MATCH!")) _L))
-		    (END 'END
-		         (:DEFAULT (lambda (&rest args) (print "MATCHED LISP!")) END))))
 
+
+      (LET ((_L (MAKE-STATE 'L))
+            (_I (MAKE-STATE 'I))
+            (_S (MAKE-STATE 'S))
+            (_P (MAKE-STATE 'P))
+            (END (MAKE-STATE 'END)))
+        (ADD-EVENT _L (MAKE-EVENT #\L (LAMBDA (&REST ARGS) (PRINT "FOUND L!")) _I))
+        (ADD-EVENT _L
+                   (MAKE-EVENT :DEFAULT (LAMBDA (&REST ARGS) (PRINT "NO MATCH!"))
+                               _L))
+        (ADD-EVENT _I (MAKE-EVENT #\I (LAMBDA (&REST ARGS) (PRINT "FOUND I!")) _S))
+        (ADD-EVENT _I
+                   (MAKE-EVENT :DEFAULT (LAMBDA (&REST ARGS) (PRINT "NO MATCH!"))
+                               _L))
+        (ADD-EVENT _S (MAKE-EVENT #\S (LAMBDA (&REST ARGS) (PRINT "FOUND S!")) _P))
+        (ADD-EVENT _S
+                   (MAKE-EVENT :DEFAULT (LAMBDA (&REST ARGS) (PRINT "NO MATCH!"))
+                               _L))
+        (ADD-EVENT _P (MAKE-EVENT #\P (LAMBDA (&REST ARGS) (PRINT "FOUND P!")) END))
+        (ADD-EVENT _P
+                   (MAKE-EVENT :DEFAULT (LAMBDA (&REST ARGS) (PRINT "NO MATCH!"))
+                               _L))
+        (ADD-EVENT END
+                   (MAKE-EVENT :DEFAULT (LAMBDA (&REST ARGS) (PRINT "MATCHED LISP!"))
+                               END))
+        (LIST _L))
+                               (:DEFAULT (lambda (&rest args) (print "NO MATCH!")) _L))
+      		    (END 'END
+      		         (:DEFAULT (lambda (&rest args) (print "MATCHED LISP!")) END))))
+      
