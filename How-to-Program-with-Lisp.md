@@ -138,3 +138,40 @@ Now we need to make a simple state machine and some functions to fire events. Th
                                 (lambda (&rest args)
                                     (print "MATCHED LISP!"))
                                 _END))
+
+Now I create a list of states and can start testing:
+
+    (setf state (list _L))
+
+    (#1=(#\L
+         (#\L #
+          (#\I
+           (#\I #
+            (#\S
+             (#\S # (#\P (#\P # #2=('END (:DEFAULT # #2#))) #3=(:DEFAULT # #1#)))
+             #3#))
+           #3#))
+         #3#))
+
+    (setf state (fire-event state #\L))
+    "FOUND L!" 
+    (#1=((#\I
+          (#\I #
+           (#\S
+            (#\S #
+             (#\P (#\P # #2=('END (:DEFAULT # #2#)))
+              #3=(:DEFAULT # (#\L (#\L # . #1#) #3#))))
+            #3#))
+          #3#)))
+
+Removing the hideous (but correct) return values we get:
+
+    (setf state (fire-event state #\I))
+    "FOUND I!" 
+    (setf state (fire-event state #\S))
+    "FOUND S!" 
+    (setf state (fire-event state #\P))
+    "FOUND P!" 
+    (setf state (fire-event state #\W))
+    "MATCHED LISP!" 
+
