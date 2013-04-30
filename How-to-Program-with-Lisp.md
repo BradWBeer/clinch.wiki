@@ -4,3 +4,7 @@ The problem with most programming tutorials is they teach the mechanism for crea
 
 **It doesn't show you how to solve problems with your new skills.**
 
+While all Turing complete languages are equivalent, there is a reason we have more than one. Different languages are made for solving different types of problems. Perl, for example, is useful for text processing and command line scripting. That's the theory anyway. Some don't really have much of a purpose. XSLT comes to mind. Then there are some which are good for general programming, like C. Then there is Lisp. I'm tempted to say that Lisp is good for most types of programming, and it is. Like the kid who gets picked first in gym class, it can do many things better than the specialized players, but he also has his specialty. Lisp can do many things well, but where it really shines is problem solving.
+
+
+
