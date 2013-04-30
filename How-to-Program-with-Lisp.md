@@ -21,13 +21,62 @@ So we need to create state machines and hold them in memory. Let's start with so
 So fire up your REPL and let's try just listing out what we stated above:
 
     '(DATA
-	   ((EVENT EVENT-HANDLER NEXT-STATE NEXT-STATE)
-	    (EVENT EVENT-HANDLER NEXT-STATE NEXT-STATE)
-            ...
-	    (DEFAULT EVENT-HANDLER NEXT-STATE NEXT-STATE)))
+	   (EVENT EVENT-HANDLER NEXT-STATE NEXT-STATE)
+	   (EVENT EVENT-HANDLER NEXT-STATE NEXT-STATE)
+           ...
+	   (DEFAULT EVENT-HANDLER NEXT-STATE NEXT-STATE))
 
 This demonstrates a few things. One, all data can be held in a tree. Second, feel free to "doodle" with your data. I added room for some data to the front of my STATE. It also occurs to me that the default handler may point back to the start of the state. Since a CONS cell is just a couple of pointers, this is easy to do. However if we attempted to print that we would be in an infinite loop. To fix this we can tell Lisp to watch out for circular references. Type this in your REPL:
 
     (setf *print-circle* t)
 
 Now we need to build a few utilities. We need to make a state, get/set the data, and get/set the events. We could also use some utilities for the events themselves.
+
+    (defmacro make-event (event handler &rest state-changes)
+      `'(event handler ,@state-changes))
+
+    (defmacro event-event (event)
+      `(first ,event))
+
+    (defmacro event-handler (event)
+      `(second ,event)
+	
+    (defmacro event-state-chages (event)
+      `(cddr ,event))
+
+    (defmacro make-state (data &rest events)
+      `'(,data
+         ,@events))
+
+    (defmacro state-data (state)
+      `(first ,state))
+
+    (defmacro state-events (state)
+      `(cdr ,state))
+
+Why did I choose macro instead of functions? So I didn't need to write both a setter and a getter? Why even bother writing such simple macros in the first place? Because I've already screwed up, I just don't know where yet. When I need to change my data's structure, I can change it all in these macros and it *should* just work. 
+
+What you can't see here is the process I went through to make these macros. First I just sketched out the data, for example make-event:
+
+    '(event
+      event-handler
+      state-1
+      state-2)
+
+    (EVENT EVENT-HANDLER STATE-1 STATE-2)
+
+And I use the '*' variable to play with the data.
+
+    (caar *)
+
+    The value EVENT is not of type LIST.
+       [Condition of type TYPE-ERROR]
+
+    (cddr *)
+
+    (STATE-1 STATE-2)
+
+Then I wrapped what worked in a macro. 
+
+
+	      
