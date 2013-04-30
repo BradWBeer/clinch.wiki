@@ -188,4 +188,5 @@ These changes force the spliced (@'ed) values to evaluate. Otherwise I would onl
 
 Also, you might have noticed that add-event, do-event and fire-event all operate on state and event data. This is a common idea because if our data did not interact, they would likely be in different programs. This is a good "code smell" I like to point out when I see it. If you have two sets of objects that don't mingle, they should be at different parties.
 
-We also learned a little about our domain problem. Notice it was easiest to make all the states first. Then add the default handler and then add all the normal state changes. This will likely remain our approach. 
+We also learned a little about our domain problem. Notice it was easiest to make all the states first. Then add the default handler and then add all the normal state changes. This will likely remain our approach. It *is* a pain to need to type this out every time, so let's sketch out how we would rather define our state machine:
+
