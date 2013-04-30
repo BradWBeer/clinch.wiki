@@ -80,4 +80,21 @@ Then I wrapped what worked in a macro. Notice I confused caar with cddr. By test
 
 Now we need to make a simple state machine and some functions to fire events. The first time we do anything we should do it manually to test our assumptions so:
 
-	      
+
+
+    ;; This takes a single state and object (like a character) and returns a list
+    (defun do-event (state event &key (test #'eql))
+      (let ((search (or (assoc event    (state-events state) :test test)
+	    	    (assoc :DEFAULT (state-events state) :test #'eq))))
+        (if search 
+	    (destructuring-bind (event handler states) search
+	      (funcall handler event states)
+	      states)
+	    (list state))))
+	
+
+    (defun fire-event (states event &key (test #'eql))
+      (map 'list (lambda (x)
+	           (do-event x event :test test))
+           states))
+
