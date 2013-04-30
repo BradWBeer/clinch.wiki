@@ -190,23 +190,94 @@ Also, you might have noticed that add-event, do-event and fire-event all operate
 
 We also learned a little about our domain problem. Notice it was easiest to make all the states first. Then add the default handler and then add all the normal state changes. This will likely remain our approach. It *is* a pain to type this out every time, so let's sketch out how we would rather define our state machine:
 
-    (let ((default-event '(:DEFAULT
+    (let ((default-event )'(:DEFAULT
                            (lambda (&rest args)
                            (print "NO MATCH!"))
-                           _L)))
+                           _L))
       (make-state-machine
-         (_L  (#\L (lambda (&rest args) (print "FOUND L!")) _I)
+         (_L  'L
+              (#\L (lambda (&rest args) (print "FOUND L!")) _I)
               default-event)
 
-         (_I  (#\L (lambda (&rest args) (print "FOUND I!")) _S)
+         (_I  'I
+              (#\L (lambda (&rest args) (print "FOUND I!")) _S)
               default-event)
 
-         (_S  (#\L (lambda (&rest args) (print "FOUND S!")) _P)
+         (_S  'S
+              (#\L (lambda (&rest args) (print "FOUND S!")) _P)
               default-event)
 
-         (_P  (#\L (lambda (&rest args) (print "FOUND P!")) END)
+         (_P  'P
+              (#\L (lambda (&rest args) (print "FOUND P!")) END)
               default-event)
 
-         (END (:DEFAULT (lambda (&rest args) (print "MATCHED LISP!")) END)
+         (END 'END
+              (:DEFAULT (lambda (&rest args) (print "MATCHED LISP!")) END)
               default-event)))
+
+This will be a complex macro, but it is make simple if we start with a function which takes the data from make-state-machine and outputs another list:
+
+    (defun make-state-machine (body)
+       (loop for i in body collect i)) 
+
+Then we can modify each item in the list:
+
+    (make-state-machine 
+          '((_L  'L
+	         (#\L (lambda (&rest args) (print "FOUND L!")) _I)
+                  default-event)
+	       ...
+
+    ((_L 'L (#\L (LAMBDA (&REST ARGS) (PRINT "FOUND L!")) _I) DEFAULT-EVENT)
+      ...
+
+Then we can begin hammering our list into the proper form:
+
+    (defun make-state-machine (body)
+       `(let 
+          ,(loop for (name data . events) in body
+                 collect (list name `(make-state ,data)))))
+
+    (LET ((_L (MAKE-STATE 'L))
+          (_I (MAKE-STATE 'I))
+          (_S (MAKE-STATE 'S))
+          (_P (MAKE-STATE 'P))
+          (END (MAKE-STATE 'END)))
+      )
+
+That looks good. Now we can add the events...
+
+    (defun make-state-machine (&rest body)
+        `(let 
+	   ,(loop for (name data . events) in body
+	          collect (list name `(make-state ,data)))
+           ,@(loop for (name data . events) in body
+	           append (loop for e in events
+		                collect `(add-event ,name (make-event ,@e))))))
+	 
+    (LET ((_L (MAKE-STATE 'L))
+          (_I (MAKE-STATE 'I))
+          (_S (MAKE-STATE 'S))
+          (_P (MAKE-STATE 'P))
+          (END (MAKE-STATE 'END)))
+      (ADD-EVENT _L (MAKE-EVENT #\L (LAMBDA (&REST ARGS) (PRINT "FOUND L!")) _I))
+      (ADD-EVENT _L
+                 (MAKE-EVENT :DEFAULT (LAMBDA (&REST ARGS) (PRINT "NO MATCH!"))
+                             _L))
+      (ADD-EVENT _I (MAKE-EVENT #\I (LAMBDA (&REST ARGS) (PRINT "FOUND I!")) _S))
+      (ADD-EVENT _I
+                 (MAKE-EVENT :DEFAULT (LAMBDA (&REST ARGS) (PRINT "NO MATCH!"))
+                             _L))
+      (ADD-EVENT _S (MAKE-EVENT #\S (LAMBDA (&REST ARGS) (PRINT "FOUND S!")) _P))
+      (ADD-EVENT _S
+                 (MAKE-EVENT :DEFAULT (LAMBDA (&REST ARGS) (PRINT "NO MATCH!"))
+                             _L))
+      (ADD-EVENT _P (MAKE-EVENT #\P (LAMBDA (&REST ARGS) (PRINT "FOUND P!")) END))
+      (ADD-EVENT _P
+                 (MAKE-EVENT :DEFAULT (LAMBDA (&REST ARGS) (PRINT "NO MATCH!"))
+                             _L))
+      (ADD-EVENT END
+                 (MAKE-EVENT :DEFAULT (LAMBDA (&REST ARGS) (PRINT "MATCHED LISP!"))
+                             END)))
+
 
