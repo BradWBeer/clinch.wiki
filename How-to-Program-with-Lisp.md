@@ -23,4 +23,11 @@ So fire up your REPL and let's try just listing out what we stated above:
     '(DATA
 	   ((EVENT EVENT-HANDLER NEXT-STATE NEXT-STATE)
 	    (EVENT EVENT-HANDLER NEXT-STATE NEXT-STATE)
+            ...
 	    (DEFAULT EVENT-HANDLER NEXT-STATE NEXT-STATE)))
+
+This demonstrates a few things. One, all data can be held in a tree. Second, feel free to "doodle" with your data. I added room for some data to the front of my STATE. It also occurs to me that the default handler may point back to the start of the state. Since a CONS cell is just a couple of pointers, this is easy to do. However if we attempted to print that we would be in an infinite loop. To fix this we can tell Lisp to watch out for circular references. Type this in your REPL:
+
+    (setf *print-circle* t)
+
+Now we need to build a few utilities. We need to make a state, get/set the data, and get/set the events. We could also use some utilities for the events themselves.
