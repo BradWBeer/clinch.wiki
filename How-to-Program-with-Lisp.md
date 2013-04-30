@@ -280,4 +280,38 @@ That looks good. Now we can add the events...
                  (MAKE-EVENT :DEFAULT (LAMBDA (&REST ARGS) (PRINT "MATCHED LISP!"))
                              END)))
 
+This looks good. There is only one small issue, it doesn't work when I run it. It turns out that since I'm only modifying the variable in add-event. This means any forward definitions are a list with just the data. I fixed this by changing add-event:
+
+    (defmacro add-event (state event)
+      `(nconc ,state (list ,event)))
+
+Funny how something so simple can be so difficult. Again, it's a good thing we are testing as we go along. Oh, and one other thing. In order to get the data we need from the (let ... statement, I need to return something. Let's add a start-state and return it in a list. If it's already a list then just return it. Also, let's make this a full fledged macro:
+
+    (defmacro make-state-machine (start-state &rest body)
+      `(let 
+           ,(loop for (name data . events) in body
+                  collect (list name `(make-state ,data)))
+          ,@(loop for (name data . events) in body
+	          append (loop for e in events
+		               collect `(add-event ,name (make-event ,@e))))
+          ,(if (atom start-state)
+	       `(list ,start-state)
+	       `(list ,@start-state))))
+
+    (macroexpand '(make-state-machine 
+		     _L
+       		      (_L  'L
+			   (#\L (lambda (&rest args) (print "FOUND L!")) _I)
+			   (:DEFAULT (lambda (&rest args) (print "NO MATCH!")) _L))
+		      (_I  'I
+			   (#\I (lambda (&rest args) (print "FOUND I!")) _S)
+			   (:DEFAULT (lambda (&rest args) (print "NO MATCH!")) _L))
+		      (_S  'S
+			   (#\S (lambda (&rest args) (print "FOUND S!")) _P)
+			   (:DEFAULT (lambda (&rest args) (print "NO MATCH!")) _L))
+		      (_P  'P
+			   (#\P (lambda (&rest args) (print "FOUND P!")) END)
+			   (:DEFAULT (lambda (&rest args) (print "NO MATCH!")) _L))
+		      (END 'END
+			   (:DEFAULT (lambda (&rest args) (print "MATCHED LISP!")) END))))
 
