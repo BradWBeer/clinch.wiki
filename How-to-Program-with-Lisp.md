@@ -302,16 +302,16 @@ Funny how something so simple can be so difficult. Again, it's a good thing we a
 		     _L
        		    (_L  'L
 		         (#\L (lambda (&rest args) (print "FOUND L!")) _I)
-			 (:DEFAULT (lambda (&rest args) (print "NO MATCH!")) _L))
+                         (:DEFAULT (lambda (&rest args) (print "NO MATCH!")) _L))
 		    (_I  'I
 		         (#\I (lambda (&rest args) (print "FOUND I!")) _S)
-			 (:DEFAULT (lambda (&rest args) (print "NO MATCH!")) _L))
+                         (:DEFAULT (lambda (&rest args) (print "NO MATCH!")) _L))
 		    (_S  'S
 		         (#\S (lambda (&rest args) (print "FOUND S!")) _P)
-			 (:DEFAULT (lambda (&rest args) (print "NO MATCH!")) _L))
+                         (:DEFAULT (lambda (&rest args) (print "NO MATCH!")) _L))
 		    (_P  'P
 		         (#\P (lambda (&rest args) (print "FOUND P!")) END)
-			 (:DEFAULT (lambda (&rest args) (print "NO MATCH!")) _L))
+                         (:DEFAULT (lambda (&rest args) (print "NO MATCH!")) _L))
 		    (END 'END
 		         (:DEFAULT (lambda (&rest args) (print "MATCHED LISP!")) END))))
 
