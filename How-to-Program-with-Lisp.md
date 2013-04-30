@@ -188,5 +188,25 @@ These changes force the spliced (@'ed) values to evaluate. Otherwise I would onl
 
 Also, you might have noticed that add-event, do-event and fire-event all operate on state and event data. This is a common idea because if our data did not interact, they would likely be in different programs. This is a good "code smell" I like to point out when I see it. If you have two sets of objects that don't mingle, they should be at different parties.
 
-We also learned a little about our domain problem. Notice it was easiest to make all the states first. Then add the default handler and then add all the normal state changes. This will likely remain our approach. It *is* a pain to need to type this out every time, so let's sketch out how we would rather define our state machine:
+We also learned a little about our domain problem. Notice it was easiest to make all the states first. Then add the default handler and then add all the normal state changes. This will likely remain our approach. It *is* a pain to type this out every time, so let's sketch out how we would rather define our state machine:
+
+    (let ((default-event '(:DEFAULT
+                           (lambda (&rest args)
+                           (print "NO MATCH!"))
+                           _L)))
+      (make-state-machine
+         (_L  (#\L (lambda (&rest args) (print "FOUND L!")) _I)
+              default-event)
+
+         (_I  (#\L (lambda (&rest args) (print "FOUND I!")) _S)
+              default-event)
+
+         (_S  (#\L (lambda (&rest args) (print "FOUND S!")) _P)
+              default-event)
+
+         (_P  (#\L (lambda (&rest args) (print "FOUND P!")) END)
+              default-event)
+
+         (END (:DEFAULT (lambda (&rest args) (print "MATCHED LISP!")) END)
+              default-event)))
 
