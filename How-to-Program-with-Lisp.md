@@ -65,7 +65,7 @@ What you can't see here is the process I went through to make these macros. Firs
 
     (EVENT EVENT-HANDLER STATE-1 STATE-2)
 
-And I use the '*' variable to play with the data.
+And I use the '*', '**', and '***' (and sometimes '+', '++', '+++') variables to play with the data.
 
     (caar *)
 
@@ -76,7 +76,8 @@ And I use the '*' variable to play with the data.
 
     (STATE-1 STATE-2)
 
-Then I wrapped what worked in a macro. 
+Then I wrapped what worked in a macro. Notice I confused caar with cddr. By testing our simple little commands from the REPL at the start we can save ourselves untold misery in the future. I mean, it's already been unit tested!
 
+Now we need to make a simple state machine and some functions to fire events. The first time we do anything we should do it manually to test our assumptions so:
 
 	      
