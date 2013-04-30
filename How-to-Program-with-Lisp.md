@@ -18,3 +18,9 @@ So we need to create state machines and hold them in memory. Let's start with so
 
 **Define some data and put it into a tree**
 
+So fire up your REPL and let's try just listing out what we stated above:
+
+    '(DATA
+	   ((EVENT EVENT-HANDLER NEXT-STATE NEXT-STATE)
+	    (EVENT EVENT-HANDLER NEXT-STATE NEXT-STATE)
+	    (DEFAULT EVENT-HANDLER NEXT-STATE NEXT-STATE)))
