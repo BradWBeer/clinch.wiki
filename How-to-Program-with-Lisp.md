@@ -92,9 +92,49 @@ Now we need to make a simple state machine and some functions to fire events. Th
 	             states)
                   (list state))))
 	
-
+    ;; Takes a list of states and applies do-event to each and collects the results into single list...
     (defun fire-event (states event &key (test #'eql))
-      (map 'list (lambda (x)
-                    (do-event x event :test test))
-           states))
+      (remove-duplicates
+        (loop for i in states
+              append (do-event i event :test test))))
 
+    (setf _L (make-state #\L))
+    (setf _I (make-state #\I))
+    (setf _S (make-state #\S))
+    (setf _P (make-state #\P))
+    (setf _END (make-state 'END))
+    
+    (setf default-event (make-event :DEFAULT
+                                    (lambda (&rest args)
+                                        (print "NO MATCH!"))
+                                    _L))
+
+    (add-event _L default-event)
+    (add-event _L (make-event #\L
+                              (lambda (&rest args)
+                                    (print "FOUND L!"))
+                              _I))
+
+
+    (add-event _I default-event)
+    (add-event _I (make-event #\I
+                              (lambda (&rest args)
+                                    (print "FOUND I!"))
+                              _S))
+
+    (add-event _S default-event)
+    (add-event _S (make-event #\S
+                              (lambda (&rest args)
+                                    (print "FOUND S!"))
+                              _P))
+
+    (add-event _P default-event)
+    (add-event _P (make-event #\P
+                              (lambda (&rest args)
+                                    (print "FOUND P!"))
+                              _END))
+
+    (add-event _END (make-event :DEFAULT
+                                (lambda (&rest args)
+                                    (print "MATCHED LISP!"))
+                                _END))
