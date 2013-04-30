@@ -1,4 +1,4 @@
-# What Do You Want?
+## What Do You Want?
 
 The problem with most programming tutorials is they teach the mechanism for creating programs specific programs but don't mention how to take an idea an encode it into something new. This makes sense since you need to know the language in order to write in it. Once you have a feel for the language, however, I see most tutorials tack towards more difficult algorithms. This is good and can help your advanced programming skills, but it neglects something important:
 
@@ -9,3 +9,12 @@ While all Turing complete languages are equivalent, there is a reason we have mo
 Some languages are good for expressing complex ideas simply. Others are interactive. Still others are easily extendable. Lisp has all these traits and moreover, they work together to create a much greater gestalt. This makes it simply extendable while interacting with it. In this tutorial, I'm going to start with a problem work out the solution using lisp. This is not a toy tutorial, I expect to create a useful tool. Along the way you will learn how I reason out my solution from a need. So, what do I want to make?
 
 In my work, I use regular expressions constantly. I find them fascinating. However, Quicklisp already has a Perl compatible regular expression parser. It's a great library... for text. It also doesn't allow me to specify if I need Deterministic or Non-Deterministic Finite Automata (DFA or NFA). The difference is subtle, but important. So what I want is **a super-regular expression parser**.
+
+## DFA and NFA
+
+Both DFAs and NFAs are state machines. The get events and they change states. The deterministic part means they can be in only a single state at any time. So a DFA is a single state and NFAs has list of states. When we parse something, a DFA is simpler as it is only one set of items to look at, ever. NFAs are a little more complex as either you need to send each event to every active state or save your events in case the first one doesn't work out. Oh, look there, we even have a choice in NFAs! It looks like we will have DFAs, sequential NFAs and parallel NFAs. The cool part is these are all just state machines. Once we create them, they all work the same. This suggests we can use the same data structure for a three. 
+
+So we need to create state machines and hold them in memory. Let's start with some definitions: What *is* a state? Well, a state should have a list of events to match, instructions to perform when they do match and a list of states which should then be active. I assume there should also be a default path. This is a good start. It may not be completely correct, but we can try it out and see where it goes. Now we are ready for the first rule of Lisp problem solving:
+
+**Define some data and put it into a tree**
+
