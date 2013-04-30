@@ -342,3 +342,4 @@ Funny how something so simple can be so difficult. Again, it's a good thing we a
       		    (END 'END
       		         (:DEFAULT (lambda (&rest args) (print "MATCHED LISP!")) END))))
       
+So this works nicely. Now we can create arbitrary state machines and even take them apart and inspect them. In the next installment, we will learn a little more about NFAs, DFAs and transforming between the two.
