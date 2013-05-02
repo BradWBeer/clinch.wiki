@@ -4,85 +4,93 @@
 
 In order to move from our 2D world into a 3D world, we have a bit work to do. First, we need to move from an orthogonal projection to a perspective one. Second, we need to add shading to our, well, shader. Lastly, we need to create entities which actually have a third dimension. This mean making more than one triangle. 
 
-Before starting any project, we should decide what we want to accomplish. Let's make a spinning cube where each side is a different color. We'll need some variable to hold the cube's data:
+Before starting any project, we should decide what we want to accomplish. Let's make a spinning cube where each side is a different color. We'll need some variables to hold the cub data and state:
 
-    (defvar rotate-node)
-    (defvar translate-node)
-    (defvar cube)
-    (defvar cube-indices-buffer)
-    (defvar cube-point-buffer)
-    (defvar cube-normal-buffer)
-    (defvar cube-color-buffer)
-    
+    (defvar viewport)
+    (defvar projection-matrix)
+
+    (defvar node)
+    (defvar frame-count)
+
+    ;; shader
     (defvar shader)
 
-    (defvar delta-time 0)
+    ;; cube entity
+    (defvar cube)
 
 Let's start by changing our projection matrix. In the window-size-callback change the projection-matrix to this:
 
     (setf lens (clinch::make-perspective-transform (clinch:degrees->radians 65) (/ width height) .25 100))
 
-This should give us a 65 degree wide view. Next, we are making a cube, which is a closed shape, we don't need to draw the backsides of our triangles. To do this change add :cull-face to our gl:enable line:
+This should give us a 65 degree wide view. Next, since we are making a cube, which is a closed shape, we don't need to draw the backsides of our triangles. To do this change add :cull-face to our gl:enable line:
 
     (gl:enable :blend :depth-test :line-smooth :point-smooth :polygon-smooth :texture-2d :cull-face)
 
-Now the points of our entity are being transformed properly. Now we need to create a shader which takes our vertex position, color, vertex normal, and a ambient light value and light direction. We'll make this simple and take the dot product of the opposite of the light's direction. This doesn't include specular highlights The ambient light, light intensity and light direction should be uniform across all our vertexes (see what I did there?). Vertices and normals can be handled with special OpenGL attributes. The rest should be named attributes. So let's define them first:
+Now the points of our entity are being transformed properly. Next we need to create a shader which takes our vertex position, color, vertex normal, and a ambient light value and light direction. We'll make this simple and take the dot product of the opposite of the light's direction. This doesn't include specular highlights The ambient light, light intensity and light direction should be uniform across all our vertexes (see what I did there?). Vertices and normals can be handled with special OpenGL attributes. The rest should be named attributes. So let's define them first:
+
+   ;; cube index buffer
+    (defvar cube-indices-buffer)
+
+    ;; cube vertexes
+    (defvar cube-point-buffer)
+
+    ;; cube normals
+    (defvar cube-normal-buffer)
 
     ;; ambientLight   The lowest amount of light to use. An RGB value.
-    (defvar ambientLight '(.25 .25 .25))
-
+    (defvar ambientLight '(.2 .2 .2))
+ 
     ;; lightIntensity The maximum power of the light.    An RGB value.
-    (defvar lightIntensity '(.75 .75 .75))
+    (defvar lightIntensity '(.8 .8 .8))
 
     ;; lightDirection The direction of the light source. An XYZ normal value.
-    (defvar lightDirection '(0.0 1.0 1.0))
+    (defvar lightDirection '(-0.5772705 -0.5772705 -0.5772705))
 
-    ;; vertexColor is the color value of the vertex.     An RGB value.
-    ;; Defvar'ed above
-
-    ;; fragmentColor takes the vertexColors, mixes them by distance and lighting and sends them to the fragment shader
+    ;; vertexColor is the color value of the vertex
+    (defvar cube-color-buffer)
 
 Nothing unexpected except the fragmentColor, but we need it to send the proper color to the fragment itself. Now we are ready to create the shading shaders: 
-
-    (defvar vertex-shader-source
-          "
+;; fragmentColor takes the vertexColors, mixes them by distance and sends them to the fragment shader
+(defvar vertex-shader-source
+  "
     #version 120
 
-    uniform   vec3  ambientLight;
-    uniform   vec3  lightIntensity;
-    uniform   vec3  lightDirection;
-    attribute vec3  vertexColor;
-    varying   vec4  fragmentColor;
+    uniform   vec3 ambientLight;
+    uniform   vec3 lightDirection;
+    uniform   vec3 lightIntensity;
+    attribute vec3 vertexColor;
+    varying   vec4 fragmentColor;
 
     void main() {
                 gl_Position = ftransform();
-                float power = dot(normalize(-lightDirection), gl_NormalMatrix * gl_Normal);
-                if(power > 0) {
-                    float lighting = power * lightIntensity;
-                    fragmentColor = vec4(vertexColor, 1) * (ambientLight + lighting);
-                }
-                else {
-                fragmentColor = vec4(vertexColor, 1) * ambientLight;
-                }
-            }")
     
+                float power = max(dot(-lightDirection,
+                                      normalize(gl_NormalMatrix * gl_Normal)),
+                                  0);
+                fragmentColor = vec4(vertexColor * (ambientLight + (lightIntensity * power)), 1.0);
+    }")
+
     (defvar fragment-shader-source
-          "
+      "
     #version 120
     varying vec4 fragmentColor;
     void main() {
-                gl_FragColor = fragmentColor;
+                 gl_FragColor = fragmentColor;
             }")
-A couple things to notice: One, the light direction is reversed so the dot product (which is a measure of how much two vectors overlap) is correct. Otherwise, the opposite of what we wanted would happen. Second, if the dot product is negative, we ignore it. Otherwise we will have created negative light! In order to tell CLinch about our shader variables, we'll make a few changes to the clinch:shader constructor call:
 
-(setf shader (make-instance 'clinch:shader
-                              :vertex-shader-text vertex-shader-source
-                              :fragment-shader-text fragment-shader-source
-                              :attributes '(("vertexColor" :float))
-                              :uniforms   '(("ambientLight" :float)
-                                            ("lightIntensity" :float)
-                                            ("lightDirection" :float))))
+A couple things to notice: One, the light direction is reversed so the dot product (which is a measure of how much two vectors overlap) is correct. Otherwise, the opposite of what we wanted would happen. Second, if the dot product is negative, we ignore it. Otherwise we will have created negative light! In order to tell CLinch about our shader variables, we'll add these uniforms and attributes to the clinch:shader constructor call:
 
+  (setf node (make-instance 'clinch:node))
+
+  (setf shader (make-instance 'clinch:shader
+			      :name "shader"
+			      :vertex-shader-text vertex-shader-source
+			      :fragment-shader-text fragment-shader-source
+			      :attributes '(("vertexColor" :float))
+			      :uniforms   '(("ambientLight" :float)
+			       		    ("lightIntensity" :float)
+					    ("lightDirection" :float))
+			      ))
 
 Next we need to create our buffers and the entity itself. Remember, the clinch:entity is where the shader data is set:
 
