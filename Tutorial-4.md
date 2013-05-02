@@ -92,23 +92,23 @@ A couple things to notice: One, the light direction is reversed so the dot produ
 Next we need to create our buffers. We will need and index buffer, a vertex buffer, a normals buffer (for lighting) and a color buffer. Don't worry about the number values, I figured them out manually. In most appliations and games these will be filled in from a file.
 
   
-   (setf cube-indices-buffer  
-         (make-instance 'clinch:buffer 
-                        :qtype :unsigned-int
-	                :target :element-array-buffer
-                        :Stride 1
-                        :data '(0  1  2 
-                                2  1  3
-                                4  5  6
-                                6  5  7
-                                8  9 10 
-                                10  9 11
-                                12 13 14 
-                                14 13 15
-                                16 17 18 
-                                18 17 19
-                                20 21 22 
-                                22 21 23)))
+    (setf cube-indices-buffer  
+          (make-instance 'clinch:buffer 
+                         :qtype :unsigned-int
+	                 :target :element-array-buffer
+                         :Stride 1
+                         :data '(0  1  2 
+                                 2  1  3
+                                 4  5  6
+                                 6  5  7
+                                 8  9 10 
+                                 10  9 11
+                                 12 13 14 
+                                 14 13 15
+                                 16 17 18 
+                                 18 17 19
+                                 20 21 22 
+                                 22 21 23)))
   
     (setf cube-point-buffer 
           (make-instance 'clinch:buffer 
