@@ -26,7 +26,7 @@ This should give us a 65 degree wide view. Next, since we are making a cube, whi
 
 Now the points of our entity are being transformed properly. Next we need to create a shader which takes our vertex position, color, vertex normal, and a ambient light value and light direction. We'll make this simple and take the dot product of the opposite of the light's direction. This doesn't include specular highlights The ambient light, light intensity and light direction should be uniform across all our vertexes (see what I did there?). Vertices and normals can be handled with special OpenGL attributes. The rest should be named attributes. So let's define them first:
 
-   ;; cube index buffer
+    ;; cube index buffer
     (defvar cube-indices-buffer)
 
     ;; cube vertexes
@@ -48,25 +48,26 @@ Now the points of our entity are being transformed properly. Next we need to cre
     (defvar cube-color-buffer)
 
 Nothing unexpected except the fragmentColor, but we need it to send the proper color to the fragment itself. Now we are ready to create the shading shaders: 
-;; fragmentColor takes the vertexColors, mixes them by distance and sends them to the fragment shader
-(defvar vertex-shader-source
-  "
-    #version 120
 
-    uniform   vec3 ambientLight;
-    uniform   vec3 lightDirection;
-    uniform   vec3 lightIntensity;
-    attribute vec3 vertexColor;
-    varying   vec4 fragmentColor;
+    ;; fragmentColor takes the vertexColors, mixes them by distance and sends them to the fragment shader
+    (defvar vertex-shader-source
+      "
+      #version 120
 
-    void main() {
-                gl_Position = ftransform();
+      uniform   vec3 ambientLight;
+      uniform   vec3 lightDirection;
+      uniform   vec3 lightIntensity;
+      attribute vec3 vertexColor;
+      varying   vec4 fragmentColor;
+
+      void main() {
+                   gl_Position = ftransform();
     
-                float power = max(dot(-lightDirection,
-                                      normalize(gl_NormalMatrix * gl_Normal)),
-                                  0);
-                fragmentColor = vec4(vertexColor * (ambientLight + (lightIntensity * power)), 1.0);
-    }")
+                   float power = max(dot(-lightDirection,
+                                         normalize(gl_NormalMatrix * gl_Normal)),
+                                     0);
+                   fragmentColor = vec4(vertexColor * (ambientLight + (lightIntensity * power)), 1.0);
+      }")
 
     (defvar fragment-shader-source
       "
@@ -75,8 +76,6 @@ Nothing unexpected except the fragmentColor, but we need it to send the proper c
     void main() {
                  gl_FragColor = fragmentColor;
             }")
-
-
 
 A couple things to notice: One, the light direction is reversed so the dot product (which is a measure of how much two vectors overlap) is correct. Otherwise, the opposite of what we wanted would happen. Second, if the dot product is negative, we ignore it. Otherwise we will have created negative light! In order to tell CLinch about our shader variables, we'll add these uniforms and attributes to the clinch:shader constructor call:
 
@@ -93,111 +92,109 @@ A couple things to notice: One, the light direction is reversed so the dot produ
 Next we need to create our buffers. We will need and index buffer, a vertex buffer, a normals buffer (for lighting) and a color buffer. Don't worry about the number values, I figured them out manually. In most appliations and games these will be filled in from a file.
 
   
-  (setf cube-indices-buffer 
-	(make-instance 'clinch:buffer :qtype :unsigned-int
-		       :target :element-array-buffer
-		       :Stride 1
-		       :data '(0  1  2 
-			       2  1  3
-			       4  5  6
-			       6  5  7
-			       8  9 10 
-			       10  9 11
-			       12 13 14 
-			       14 13 15
-			       16 17 18 
-			       18 17 19
-			       20 21 22 
-			       22 21 23)))
+   (setf cube-indices-buffer  
+         (make-instance 'clinch:buffer 
+                        :qtype :unsigned-int
+	                :target :element-array-buffer
+                        :Stride 1
+                        :data '(0  1  2 
+                                2  1  3
+                                4  5  6
+                                6  5  7
+                                8  9 10 
+                                10  9 11
+                                12 13 14 
+                                14 13 15
+                                16 17 18 
+                                18 17 19
+                                20 21 22 
+                                22 21 23)))
   
-  (setf cube-point-buffer 
-	(make-instance 'clinch:buffer 
-		       :Stride 3
-		       :data '(-0.5 -0.5  0.5
-			        0.5 -0.5  0.5
-			       -0.5  0.5  0.5
+    (setf cube-point-buffer 
+          (make-instance 'clinch:buffer 
+                         :Stride 3
+                         :data '(-0.5 -0.5  0.5
+                                0.5 -0.5  0.5
+                               -0.5  0.5  0.5
 			        0.5  0.5  0.5
-			       -0.5 -0.5 -0.5
-			        0.5 -0.5 -0.5
-			       -0.5 -0.5  0.5
-			        0.5 -0.5  0.5
-			       -0.5  0.5 -0.5
-			        0.5  0.5 -0.5
-			       -0.5 -0.5 -0.5
-			        0.5 -0.5 -0.5
-			       -0.5  0.5  0.5
-			        0.5  0.5  0.5
-			       -0.5  0.5 -0.5
-			        0.5  0.5 -0.5
-			        0.5 -0.5  0.5
-			        0.5 -0.5 -0.5
-			        0.5  0.5  0.5
-			        0.5  0.5 -0.5
-			       -0.5 -0.5 -0.5 
-			       -0.5 -0.5  0.5 
-			       -0.5  0.5 -0.5 
-			       -0.5  0.5  0.5)))
+                               -0.5 -0.5 -0.5
+                                0.5 -0.5 -0.5
+                               -0.5 -0.5  0.5
+                                0.5 -0.5  0.5
+                               -0.5  0.5 -0.5
+                                0.5  0.5 -0.5
+                               -0.5 -0.5 -0.5
+                                0.5 -0.5 -0.5
+                               -0.5  0.5  0.5
+                                0.5  0.5  0.5
+                               -0.5  0.5 -0.5
+                                0.5  0.5 -0.5
+                                0.5 -0.5  0.5
+                                0.5 -0.5 -0.5
+                                0.5  0.5  0.5
+                                0.5  0.5 -0.5
+                               -0.5 -0.5 -0.5 
+                               -0.5 -0.5  0.5 
+                               -0.5  0.5 -0.5 
+                               -0.5  0.5  0.5)))
 
-  (setf cube-normal-buffer 
-	(make-instance 'clinch:buffer 
-		       :Stride 3
-		       :data '(0.0 0.0 1.0
-			       0.0 0.0 1.0
-			       0.0 0.0 1.0
-			       0.0 0.0 1.0
-			       0.0 -1.0 0.0
-			       0.0 -1.0 0.0
-			       0.0 -1.0 0.0
-			       0.0 -1.0 0.0
-			       0.0 0.0 -1.0
-			       0.0 0.0 -1.0
-			       0.0 0.0 -1.0
-			       0.0 0.0 -1.0
-			       0.0 1.0 0.0
-			       0.0 1.0 0.0
-			       0.0 1.0 0.0
-			       0.0 1.0 0.0
-			       1.0 0.0 0.0
-			       1.0 0.0 0.0
-			       1.0 0.0 0.0
-			       1.0 0.0 0.0
-			       -1.0 0.0 0.0
-			       -1.0 0.0 0.0
-			       -1.0 0.0 0.0
-			       -1.0 0.0 0.0)))
+    (setf cube-normal-buffer 
+          (make-instance 'clinch:buffer 
+	                 :Stride 3
+                         :data '(0.0 0.0 1.0
+                                0.0 0.0 1.0
+                                0.0 0.0 1.0
+                                0.0 0.0 1.0
+                                0.0 -1.0 0.0
+                                0.0 -1.0 0.0
+                                0.0 -1.0 0.0
+                                0.0 -1.0 0.0
+                                0.0 0.0 -1.0
+                                0.0 0.0 -1.0
+                                0.0 0.0 -1.0
+                                0.0 0.0 -1.0
+                                0.0 1.0 0.0
+                                0.0 1.0 0.0
+                                0.0 1.0 0.0
+                                0.0 1.0 0.0
+                                1.0 0.0 0.0
+                                1.0 0.0 0.0
+                                1.0 0.0 0.0
+                                1.0 0.0 0.0
+                               -1.0 0.0 0.0
+                               -1.0 0.0 0.0
+                               -1.0 0.0 0.0
+                               -1.0 0.0 0.0)))
 
-  (setf cube-color-buffer 
-	(make-instance 'clinch:buffer 
-		       :Stride 3
-		       :data '(1.0 0.0 0.0
-			       1.0 0.0 0.0
-			       1.0 0.0 0.0
-			       1.0 0.0 0.0
-			       0.0 1.0 0.0
-			       0.0 1.0 0.0
-			       0.0 1.0 0.0
-			       0.0 1.0 0.0
-			       1.0 1.0 0.0
-			       1.0 1.0 0.0
-			       1.0 1.0 0.0
-			       1.0 1.0 0.0
-			       0.0 1.0 1.0
-			       0.0 1.0 1.0
-			       0.0 1.0 1.0
-			       0.0 1.0 1.0
-			       0.0 0.0 1.0
-			       0.0 0.0 1.0
-			       0.0 0.0 1.0
-			       0.0 0.0 1.0
-			       1.0 0.0 1.0
-			       1.0 0.0 1.0
-			       1.0 0.0 1.0
-			       1.0 0.0 1.0)))
-
-
+    (setf cube-color-buffer 
+          (make-instance 'clinch:buffer 
+                         :Stride 3
+                         :data '(1.0 0.0 0.0
+                                1.0 0.0 0.0
+                                1.0 0.0 0.0
+                                1.0 0.0 0.0
+                                0.0 1.0 0.0
+                                0.0 1.0 0.0
+                                0.0 1.0 0.0
+                                0.0 1.0 0.0
+                                1.0 1.0 0.0
+                                1.0 1.0 0.0
+                                1.0 1.0 0.0
+                                1.0 1.0 0.0
+                                0.0 1.0 1.0
+                                0.0 1.0 1.0
+                                0.0 1.0 1.0
+                                0.0 1.0 1.0
+                                0.0 0.0 1.0
+                                0.0 0.0 1.0
+                                0.0 0.0 1.0
+                                0.0 0.0 1.0
+                                1.0 0.0 1.0
+                                1.0 0.0 1.0
+                                1.0 0.0 1.0
+                                1.0 0.0 1.0)))
 
 Next I'll jump to the idea of nodes. We need to move the cube to where we can see it, for that we use matrices. Nodes are wrappers for matrix transforms. Entities and other nodes can go under nodes and when you render them, they do what you would expect and render their children. They are smart and only update when there is a change, so they should be fairly efficient. If we wanted we could have simply created our own matrix library and used OpenGL calls. Finally, by separating the transforms from the entities, we can reuse entities. I put the node constructor before the buffers because I need it for creating the entity. 
-
 
     (setf node (make-instance 'clinch:node))
 
