@@ -6,4 +6,80 @@ First, some theory. We know about shaders. We know we need to write one. So what
 
 The image itself is a different story. What is a "texture"? In CLinch a texture is a subtype of buffer. Remember that buffers a bits of the graphics card's memory which we can access. So it's really just a collection of bits with some extra information to tell the graphics library how to display it. CLinch uses the clinch:texture object, which is a subclass of clinch:buffer. It handles the creation, usage and destruction of textures and their buffers. So we don't really care about file format. We simply tell CLinch what to do and it loads it. 
 
-So how do we get our texture to the shader? With a thing called a sampler. A sampler is an opaque handle, so we don't end up caring what the sampler is, except that the identifier is an int. 8(I'll add a :texture type later) All we need to do is make a uniform (since it is the same across the entire shader run) and tell CLinch to use the specific texture in the entity like any other value. Once the sampler and other data is in our shader, the rest is easy.
+So how do we get our texture to the shader? With a thing called a sampler. A sampler is an opaque handle, so we don't end up caring what the sampler is, except that the identifier is an int. 8(I'll add a :texture type later) All we need to do is make a uniform (since it is the same across the entire shader run) and tell CLinch to use the specific texture in the entity like any other value. Once the sampler and other data is in our shader, the rest is easy. Well, straightforward anyway:
+
+    ;; shader
+    (defvar shader)
+    
+    ;; cube entity
+    (defvar cube)
+    
+    ;; cube index buffer
+    (defvar cube-indices-buffer)
+    
+    ;; cube vertexes
+    (defvar cube-point-buffer)
+
+    ;; cube normals
+    (defvar cube-normal-buffer)
+
+    ;; ambientLight   The lowest amount of light to use. An RGB value.
+    (defvar ambientLight '(.2 .2 .2))
+
+    ;; lightIntensity The maximum power of the light.    An RGB value.
+    (defvar lightIntensity '(.8 .8 .8))
+
+    ;; lightDirection The direction of the light source. An XYZ normal value.
+    (defvar lightDirection '(0.5772705 0.5772705 0.5772705))
+
+    ;; texture01 is the texture
+    (defvar texture01)
+
+    ;; textureCoord is the texture coordinate value of the vertex
+    (defvar cube-texture-coordinate-buffer)
+
+    ;; fragmentColor takes the vertexColors, mixes them by distance and sends them to the fragment shader
+    (defvar vertex-shader-source
+      "
+    #version 120
+
+    uniform   sampler2D texture01;
+    
+    uniform   vec3      ambientLight;
+    uniform   vec3      lightDirection;
+    uniform   vec3      lightIntensity;
+    
+    attribute vec2      textureCoord;
+    
+    varying   vec3      vLightIntensity;
+    varying   vec3      vAmbientLight;
+    varying   vec2      vTextureCoord;
+    
+ 
+    void main() {
+                gl_Position = ftransform();
+
+                vLightIntensity = max(dot(lightDirection,
+                                           normalize(gl_NormalMatrix * gl_Normal)),
+                                      0) * lightIntensity;
+
+                vAmbientLight = ambientLight;
+                vTextureCoord = textureCoord;
+    }")
+
+
+    (defvar fragment-shader-source
+      "
+    #version 120
+
+    uniform   sampler2D texture01;
+    varying   vec3      vLightIntensity;
+    varying   vec3      vAmbientLight;
+    varying   vec2      vTextureCoord;
+    
+    
+    void main() {
+                 gl_FragColor = texture2D(texture01, vTextureCoord) * vec4(vAmbientLight + vLightIntensity, 1);
+            }")
+
+There are a few things I would like to point out.
