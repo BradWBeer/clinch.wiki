@@ -240,4 +240,4 @@ I added a rotation here to show off our cube from more than one side. It should 
       (clinch:unload shader))
 
 
-The nodes are actual lisp objects so they don't need unloaded. Only OpenGL "objects" need unloading. And now when you run `(start)` you should see a nice spinning cube. We actually covered a lot of ground in this tutorial: phong shading, 3D shapes, nodes, animation, etc. In the next tutorial we will learn how to texture our objects with bitmap images. 
+The nodes are actual lisp objects so they don't need unloaded. Only OpenGL "objects" need unloading. And now when you run `(start)` you should see a nice spinning cube. We actually covered a lot of ground in this tutorial: phong shading, 3D shapes, nodes, animation, etc. In the [next tutorial](https://github.com/BradWBeer/CLinch/wiki/Tutorial-5) we will learn how to texture our objects with bitmap images. 
