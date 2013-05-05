@@ -96,3 +96,57 @@ Now we can change our clinch:shader's constructor:
                                  ("lightIntensity" :float)
                                  ("lightDirection" :float))))
 
+Again, note that the texture is just an integer. Really, I can't think of much more to say here, the constructor comes directly from the shader's source. Anyway, we don't need a color buffer anymore so let's modify it to become our texture coordinate buffer:
+
+    (setf cube-texture-coordinate-buffer 
+        (make-instance 'clinch:buffer 
+                       :Stride 2
+                       :data '(0.0 1.0
+                       1.0 1.0
+                       0.0 0.0
+                       1.0 0.0
+                       0.0 1.0
+                       1.0 1.0
+                       0.0 0.0
+                       1.0 0.0
+                       0.0 1.0
+                       1.0 1.0
+                       0.0 0.0
+                       1.0 0.0
+                       0.0 1.0
+                       1.0 1.0
+                       0.0 0.0
+                       1.0 0.0
+                       0.0 1.0
+                       1.0 1.0
+                       0.0 0.0
+                       1.0 0.0
+                       0.0 1.0
+                       1.0 1.0
+                       0.0 0.0
+                       1.0 0.0)))
+
+Nothing surprising here. Since our texture is 2 dimensional, our buffer has a stride of 2. Now we get to loading our texture. CLinch supports the freeimage library, which can read most image file formats. But freeimage isn't normally installed on most computers so I'm just using cl-cairo and clinch-cairo. We'll need to add `(ql:quickload :clinch-cairo)` to our list of libraries to load. Then we can use clinch:create-texture-from-png to load the image and create a texture for it:
+
+    (setf texture01
+        (clinch::create-texture-from-png (concatenate 'string 
+                                            (directory-namestring
+                                            (asdf:system-relative-pathname :clinch "clinch.asd"))
+                                            "examples/Tutorial05/lambda.png")))
+
+Nevermind the concatenation, it's just so we can find the proper directory wherever your CLinch library is installed. All it needs is a string with the pathname. Finally, we need to modify our cube's entity constructor slightly:
+
+    (setf cube 
+        (make-instance 'clinch:entity
+                       :parent node
+                       :shader  shader
+                       :indexes cube-indices-buffer 
+                       :values `((:vertices ,cube-point-buffer)
+                        (:attribute "textureCoord" ,cube-texture-coordinate-buffer)
+                        (:normals ,cube-normal-buffer)
+                        (:uniform "texture01" ,texture01)
+                        (:uniform "ambientLight" ambientLight)
+                        (:uniform "lightIntensity" lightIntensity)
+                        (:uniform "lightDirection" lightDirection))))
+
+And that's it! All that's left is calling `(start)` to show off our efforts. In our next tutorial we will learn how to modify a texture once we've created it.
