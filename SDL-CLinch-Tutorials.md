@@ -18,7 +18,7 @@ Create your first shader and send it render data using attributes and uniforms.
 
 Create a rotating cube with simple shading and a light source.
 
-## The First Texture ##
+## [The First Texture](https://github.com/BradWBeer/CLinch/wiki/Tutorial-5) ##
 
 Create a texture from an image file and display it on a 3D object.
 
