@@ -39,6 +39,7 @@ So every 100 frames we call `(draw-on-texture)` with an ever increasing integer.
     (defun draw-on-texture (count)
       (clinch:with-context-for-texture (texture01)
         (case (mod count 7)
+
           (0 (clinch:clear-cairo-context))
       
           (1 (cairo:set-line-width (* 800 .2))
@@ -67,7 +68,7 @@ So every 100 frames we call `(draw-on-texture)` with an ever increasing integer.
             (6 nil))))
 ```
 
-There, we cycle through each case and do a different piece of the drawing. If you don't understand cairo, don't worry, you can get a good idea just from reading it out loud. There is one little gotcha, which is the clinch:clear-cairo-contex which is in CLinch, not cairo. They don't have one and I don't know why. It's necessary due to how they treat alpha values so it's non-trivial as well. 
+There, we cycle through each case and do a different piece of the drawing. If you don't understand cairo, don't worry, you can get a good idea just from reading it out loud. There is one little gotcha, which is the clinch:clear-cairo-contex which is in CLinch, not cairo. They don't have one and I don't know why. It's necessary due to how they treat alpha values and it's non-trivial as well. 
 
 And that's it. Compile and run `(start)` and you should see our fabulous spinning cube again, only now it will start as solid white and end up with a pleasant pattern. Next time we will use the Pango Library to write formatted text onto our cube.  
 
