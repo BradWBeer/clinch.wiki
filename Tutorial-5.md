@@ -149,4 +149,4 @@ Nevermind the concatenation, it's just so we can find the proper directory where
                         (:uniform "lightIntensity" lightIntensity)
                         (:uniform "lightDirection" lightDirection))))
 
-And that's it! All that's left is calling `(start)` to show off our efforts. In our next tutorial we will learn how to modify a texture once we've created it.
+And that's it! All that's left is calling `(start)` to show off our efforts. In our [next tutorial](https://github.com/BradWBeer/CLinch/wiki/Tutorial-6) we will learn how to modify a texture once we've created it.
