@@ -2,13 +2,13 @@
 
 For 2D graphics, CLinch uses cl-Cairo2 which is a nice lispy interface to the cario "C" library. Usually to write to a texture we would need to do the following:
 
-1 Map the buffer into memory.
-2 Create a cairo surface for the data.
-3 Create a cairo context for drawing on the surface.
-4 Draw with the context.
-5 Release the context.
-6 Release the surface.
-7 Unmap the buffer.
+1. Map the buffer into memory.
+2. Create a cairo surface for the data.
+3. Create a cairo context for drawing on the surface.
+4. Draw with the context.
+5. Release the context.
+6. Release the surface.
+7. Unmap the buffer.
 
 Each of these operations are available to the programmer in CLinch, but it's not necessary to use them directly. CLinch uses with-* macros such as with-mapped-buffer, with-surface-for-texture and with-context-for-texture. These macros also allow you to specify internal variables such as the bits variable, width, height, etc. This allows us to easily modify our textures. As usual, we will modify the previous tutorial. This time there are very few changes. Let's start with `(init)` and modify our texture constructor:
 
