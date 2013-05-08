@@ -22,7 +22,7 @@ Create a rotating cube with simple shading and a light source.
 
 Create a texture from an image file and display it on a 3D object.
 
-## [The First Dynamic Texture](https://github.com/BradWBeer/CLinch/wiki/Tutorial-5) ##
+## [The First Dynamic Texture](https://github.com/BradWBeer/CLinch/wiki/Tutorial-6) ##
 
 Draw a vector graphic design on your 3D object.
 
