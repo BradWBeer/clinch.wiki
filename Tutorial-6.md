@@ -65,7 +65,8 @@ So every 100 frames we call `(draw-on-texture)` with an ever increasing integer.
          (5 (cairo:set-source-rgba 0 0 1 .4)
             (cairo:rectangle 400 0 400 400)
             (cairo:fill-path))
-            (6 nil))))
+
+         (6 nil))))
 ```
 
 There, we cycle through each case and do a different piece of the drawing. If you don't understand cairo, don't worry, you can get a good idea just from reading it out loud. There is one little gotcha, which is the clinch:clear-cairo-contex which is in CLinch, not cairo. They don't have one and I don't know why. It's necessary due to how they treat alpha values and it's non-trivial as well. 
