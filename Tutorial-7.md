@@ -43,3 +43,16 @@ Now we can modify the `(draw-on-texture)` function. We will be using a circular 
   (setf quotes (cdr quotes)))
 ```
 
+Finally at `(init)`, we need to load our list quotes from a file. We'll use the Alexandria library to read input from the file and to create the circular list. It's a very useful library if you are not familiar with it you should make it a priority to learn.
+
+```lisp
+ (setf quotes 
+	(apply #'alexandria:circular-list 
+	       (alexandria:with-input-from-file (s (concatenate 'string 
+								(directory-namestring
+								 (asdf:system-relative-pathname :clinch "clinch.asd"))
+								"examples/Tutorial07/quotes.txt"))
+		 (loop for l = (read-line s nil nil)
+		    while l collect l))))
+```
+
