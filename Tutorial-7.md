@@ -56,3 +56,4 @@ Finally at `(init)`, we need to load our list quotes from a file. We'll use the 
 		    while l collect l))))
 ```
 
+Again, run `(start)` to see the result. Be sure to sit through the entire list of quotes. Next time we will load a pre-existing mesh from an external data format using CLassimp.
