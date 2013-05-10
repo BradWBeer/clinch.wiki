@@ -1,0 +1,5 @@
+## The Writing on the Wall ##
+
+Text ix tricky. Not only is it tricky, it is common enough to make it seem like text is just a natural extension to any 2D library. Without tying to dissuade anyone, text involves problems such as kerning, spacing, fonts, languages, layout direction, alignment, points, and much, much more. Early computers simply used predefined blocks to create monospaced text. This works well, and is often desirable but good looking text is difficult. Good looking text in any language is almost impossible. This is why I included the Pango library in CLinch. 
+
+Pango simplifies text by using layouts, which are comparable to paragraphs. It's still a complex object to work with, so Pango created its own markup to help simplify things. CLinch allows easy access to this markup functionality through lispy-styled markup. 
