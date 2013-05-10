@@ -24,3 +24,22 @@ CLinch-Pango is the sub-library which imports Pango, Pango-Cairo, and some usefu
   (clinch:rotate node (clinch:degrees->radians (mod frame-count 360) ) 0 1 0)
 ```
 
+Now we can modify the `(draw-on-texture)` function. We will be using a circular list of lisp quotes (thank you Paul Graham's website) for our text, and we will cycle through one at a time and draw the top two. In order to do this we will use the (clinch:print-text ...` macro. This takes lispified XML and creates a layout object for it. The width parameter allows the layout to implement wrapping. Then we iterate through the list of quotes. The `*print-circle*` just keeps your REPL from hanging if you peek at it. 
+
+```lisp
+(setf *print-circle* t)
+(defvar quotes)
+
+(defun draw-on-texture ()
+  (clinch:with-context-for-texture (texture01)
+    (clinch:clear-cairo-context)
+    (cairo:move-to (* 400 2/5) (* 400 1/10))
+    (cairo:scale 2 2)
+    (clinch:print-text `("span" (("font_desc" "Century Schoolbook L Roman 20"))
+					,(first quotes)) :width (* 400 3/5))
+    (clinch:print-text `("span" (("font_desc" "Century Schoolbook L Roman 20"))
+				,(second quotes)) :width (* 400 3/5)))
+
+  (setf quotes (cdr quotes)))
+```
+
