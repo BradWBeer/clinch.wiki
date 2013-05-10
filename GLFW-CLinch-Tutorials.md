@@ -26,7 +26,7 @@ Create a texture from an image file and display it on a 3D object.
 
 Draw a vector graphic design on your 3D object.
 
-## The First Dynamic Text ##
+## [The First Dynamic Text](Tutorial 7) ##
 
 Write text on your 3D object.
 
