@@ -46,7 +46,6 @@ Finally, we can add the start function. This will create the window and call the
 		    :title-caption "Tutorial 1"
 		    :icon-caption "Tutorial 1")
         (init)
-        (window-size-callback 400 300)
         (setf (sdl:frame-rate) 60)
         (sdl:with-events ()
           (:quit-event () t)
