@@ -84,7 +84,7 @@ I could have used a file to hold the shader sources but I chose simple strings f
                            :indexes triangle-indices-buffer 
                            :values `((:vertices ,triangle-point-buffer)
                                      (:attribute "vertexColor" ,triangle-color-buffer)
-                                     (:uniform "alpha" alpha)))))
+                                     (:uniform "alpha" ,alpha)))))
 
 You will notice we set alpha to .5. This sets transparency to half to start. Then we have a new gl:enable function. This sets up OpenGL properly for using alpha. Notice that we can simply call into OpenGL when we need to. The blend-func tells OpenGL how to mix the colors. 
 
